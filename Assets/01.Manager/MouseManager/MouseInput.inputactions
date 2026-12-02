@@ -1,0 +1,55 @@
+{
+    "version": 1,
+    "name": "MouseInput",
+    "maps": [
+        {
+            "name": "MouseActionMap",
+            "id": "b44206de-c2e0-4d3c-a437-fcebb4a3b864",
+            "actions": [
+                {
+                    "name": "Point",
+                    "type": "Value",
+                    "id": "d8b8f43e-148c-4cf2-aed5-a33a55c523c2",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "Press",
+                    "type": "Button",
+                    "id": "63c730c6-1eda-4c7f-ba54-fdc12f668679",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "3f718aa5-64cb-48cf-aa0c-44d1dd3791a6",
+                    "path": "<Mouse>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Point",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "176e0784-6e31-4a2b-bccc-f92e9e14fdba",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Press",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
