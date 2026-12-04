@@ -17,7 +17,13 @@ public class DataManager : MonoBehaviour
     public bool Initialize()
     {
         _isInitialized = false;
-        if (_stageDatabase == null || !_stageDatabase.ValidateData())
+        if (_stageDatabase == null)
+        {
+            Debug.LogError("StageDatabase가 연결되지 않았습니다.");
+            return false;
+        }
+
+        if (!_stageDatabase.ValidateData())
         {
             return false;
         }
@@ -36,3 +42,4 @@ public class DataManager : MonoBehaviour
         return _stageDatabase.GetStage(stageID);
     }
 }
+
