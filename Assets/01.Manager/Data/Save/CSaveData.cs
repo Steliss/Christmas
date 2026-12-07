@@ -20,4 +20,64 @@ public class CSaveData
     public List<CDecorationSaveData> Decorations => _decorations;
     public bool IsEndingCompleted => _isEndingCompleted;
     #endregion
+
+    public void CompletePrologue()
+    {
+        _isPrologueCompleted = true;
+    }
+
+    public bool IsStageCleared(int stageID)
+    {
+        if (stageID <= 0)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < _clearedStageIDs.Count; i++)
+        {
+            if (_clearedStageIDs[i] == stageID)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public void AddClearedStage(int stageID)
+    {
+        if (stageID <= 0)
+        {
+            Debug.LogError("StageID는 1 이상이어야 합니다.");
+            return;
+        }
+
+        if (IsStageCleared(stageID))
+        {
+            return;
+        }
+
+        _clearedStageIDs.Add(stageID);
+    }
+
+    public void SetPendingStoryStage(int stageID)
+    {
+        if (stageID <= 0)
+        {
+            Debug.LogError("StageID는 1 이상이어야 합니다.");
+            return;
+        }
+
+        _pendingStoryStageID = stageID;
+    }
+
+    public void ClearPendingStoryStage()
+    {
+        _pendingStoryStageID = 0;
+    }
+
+    public void CompleteEnding()
+    {
+        _isEndingCompleted = true;
+    }
 }
