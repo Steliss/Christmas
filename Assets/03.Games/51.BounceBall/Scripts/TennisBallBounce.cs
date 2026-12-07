@@ -5,7 +5,7 @@ using UnityEngine;
 public sealed class TennisBallBounce : MonoBehaviour
 {
     [SerializeField] private string floorTag = "Floor";
-    [SerializeField, Min(0f)] private float bounceVelocity = 3f;
+    [SerializeField, Min(0f)] private float bounceVelocity;
 
     private Rigidbody2D body;
 
@@ -18,7 +18,9 @@ public sealed class TennisBallBounce : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (!collision.collider.CompareTag(floorTag))
+        {
             return;
+        }
 
         for (int i = 0; i < collision.contactCount; i++)
         {
