@@ -20,4 +20,31 @@ public class CDecorationSaveData
     public string DecorationID => _decorationID;
     public EDecorationState State => _state;
     #endregion
+
+    public CDecorationSaveData(string decorationID)
+    {
+        _decorationID = decorationID;
+    }
+
+    public bool Acquire()
+    {
+        if (_state != EDecorationState.NotAcquired)
+        {
+            return false;
+        }
+
+        _state = EDecorationState.Acquired;
+        return true;
+    }
+
+    public bool Equip()
+    {
+        if (_state != EDecorationState.Acquired)
+        {
+            return false;
+        }
+
+        _state = EDecorationState.Equipped;
+        return true;
+    }
 }

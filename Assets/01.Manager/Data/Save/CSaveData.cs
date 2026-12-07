@@ -80,4 +80,99 @@ public class CSaveData
     {
         _isEndingCompleted = true;
     }
+
+    public CDecorationSaveData GetDecoration(string decorationID)
+    {
+        if (string.IsNullOrWhiteSpace(decorationID))
+        {
+            return null;
+        }
+
+        for (int i = 0; i < _decorations.Count; i++)
+        {
+            if (_decorations[i].DecorationID == decorationID)
+            {
+                return _decorations[i];
+            }
+        }
+
+        return null;
+    }
+
+    public EDecorationState GetDecorationState(string decorationID)
+    {
+        CDecorationSaveData decoration = GetDecoration(decorationID);
+        if (decoration == null)
+        {
+            return EDecorationState.NotAcquired;
+        }
+
+        return decoration.State;
+    }
+
+    public bool AcquireDecoration(string decorationID)
+    {
+        if (string.IsNullOrWhiteSpace(decorationID))
+        {
+            Debug.LogError("장식품 ID가 올바르지 않습니다.");
+            return false;
+        }
+
+        CDecorationSaveData decoration = GetDecoration(decorationID);
+        if (decoration != null)
+        {
+            return decoration.Acquire();
+        }
+
+        decoration = new CDecorationSaveData(decorationID);
+        decoration.Acquire();
+        _decorations.Add(decoration);
+        return true;
+    }
+
+    public bool EquipDecoration(string decorationID)
+    {
+        if (string.IsNullOrWhiteSpace(decorationID))
+        {
+            Debug.LogError("장식품 ID가 올바르지 않습니다.");
+            return false;
+        }
+
+        CDecorationSaveData decoration = GetDecoration(decorationID);
+        if (decoration == null)
+        {
+            return false;
+        }
+
+        return decoration.Equip();
+    }
+
+    public int GetAcquiredDecorationCount()
+    {
+        int count = 0;
+        for (int i = 0; i < _decorations.Count; i++)
+        {
+            EDecorationState state = _decorations[i].State;
+            if (state == EDecorationState.Acquired || state == EDecorationState.Equipped)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    public int GetEquippedDecorationCount()
+    {
+        int count = 0;
+        for (int i = 0; i < _decorations.Count; i++)
+        {
+            if (_decorations[i].State == EDecorationState.Equipped)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
 }
