@@ -1,0 +1,68 @@
+using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody2D))]
+public sealed class TennisBallMove : MonoBehaviour
+{
+    [SerializeField] private CInputCommandHub _commandHub;
+    [SerializeField, Min(0f)] private float _moveSpeed = 3.5f;
+
+    private Rigidbody2D _body;
+    private bool _leftPressed;
+    private bool _rightPressed;
+
+    private IInputCommand _leftDownCommand;
+    private IInputCommand _leftUpCommand;
+    private IInputCommand _rightDownCommand;
+    private IInputCommand _rightUpCommand;
+
+    private void Awake()
+    {
+        _body = GetComponent<Rigidbody2D>();
+
+        if (_commandHub == null)
+            _commandHub = FindObjectOfType<CInputCommandHub>();
+
+        _leftDownCommand = new CActionCommand(() => _leftPressed = true);
+        _leftUpCommand = new CActionCommand(() => _leftPressed = false);
+        _rightDownCommand = new CActionCommand(() => _rightPressed = true);
+        _rightUpCommand = new CActionCommand(() => _rightPressed = false);
+    }
+
+    private void OnEnable()
+    {
+        if (_commandHub == null)
+        {
+            Debug.LogError("[TennisBallMove] CInputCommandHub를 찾을 수 없습니다.", this);
+            enabled = false;
+            return;
+        }
+
+        _commandHub.RegisterDown(EKeyAction.A, _leftDownCommand);
+        _commandHub.RegisterUp(EKeyAction.A, _leftUpCommand);
+        _commandHub.RegisterDown(EKeyAction.D, _rightDownCommand);
+        _commandHub.RegisterUp(EKeyAction.D, _rightUpCommand);
+    }
+
+    private void OnDisable()
+    {
+        if (_commandHub != null)
+        {
+            _commandHub.UnregisterDown(EKeyAction.A, _leftDownCommand);
+            _commandHub.UnregisterUp(EKeyAction.A, _leftUpCommand);
+            _commandHub.UnregisterDown(EKeyAction.D, _rightDownCommand);
+            _commandHub.UnregisterUp(EKeyAction.D, _rightUpCommand);
+        }
+
+        _leftPressed = false;
+        _rightPressed = false;
+    }
+
+    private void Update()
+    {
+        if (_body == null)
+            return;
+
+        float direction = (_rightPressed ? 1f : 0f) - (_leftPressed ? 1f : 0f);
+        _body.velocity = new Vector2(direction * _moveSpeed, _body.velocity.y);
+    }
+}
