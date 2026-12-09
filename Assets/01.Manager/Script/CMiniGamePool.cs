@@ -18,7 +18,18 @@ public class CMiniGamePool : MonoBehaviour
     {
         ClearPool();
 
-        if (stage == null || _pool == null ) return;
+        if (stage == null)
+        {
+            Debug.LogWarning("[CMiniGamePool] StageSO을 찾을 수 없습니다.");
+            return;
+        }
+
+        if (_pool == null)
+        {
+            Debug.LogWarning("[CMiniGamePool] _pool Transform을 찾을 수 없습니다.");
+            return;
+        }
+
 
         int count = stage.GetMiniGameCount();
         for(int i = 0; i < count; i++)
@@ -26,7 +37,7 @@ public class CMiniGamePool : MonoBehaviour
             MiniGameSO mgData = stage.GetMiniGame(i);
             if(mgData == null || mgData.Prefab == null)
             {
-                Debug.LogError($"{mgData.name}이 존재 하지 않습니다.");
+                Debug.LogWarning($"{mgData.name} or {mgData.Prefab}이 존재 하지 않습니다.");
                 continue;
             }
 
@@ -34,6 +45,8 @@ public class CMiniGamePool : MonoBehaviour
 
             GameObject go = Instantiate(mgData.Prefab, _pool);
             go.name = mgData.MiniGameID;
+            go.transform.localPosition = Vector3.zero;
+            go.transform.localRotation = Quaternion.identity;
             go.SetActive(false);
 
             _spawnToId.Add(mgData.MiniGameID, go);
@@ -44,14 +57,17 @@ public class CMiniGamePool : MonoBehaviour
 
     public GameObject GetGame(string miniGameID)
     {
-        if(miniGameID == null)
+        if(string.IsNullOrEmpty(miniGameID))
         {
             Debug.LogError("미니게임 ID가 null입니다.");
             return null;
         }
 
         if(_spawnToId.TryGetValue(miniGameID, out GameObject instance) && instance != null)
-        { 
+        {
+            instance.transform.SetParent(_pool,false);
+            instance.transform.localPosition = Vector3.zero;
+            instance.transform.localRotation = Quaternion.identity;
             instance.SetActive(true);
             return instance;
         }
@@ -65,15 +81,14 @@ public class CMiniGamePool : MonoBehaviour
     {
         if (go == null) return;
 
-        IMiniGameFlow miniGame = go.GetComponent<IMiniGameFlow>();
-
-        if(miniGame != null)
-        {
-            miniGame.EndGame();
-        }
-
         go.SetActive(false);
-
+        if(_pool != null && go.transform.parent != _pool)
+        {
+            go.transform.SetParent(_pool,false);
+        }
+        go.transform.localPosition= Vector3.zero;
+        go.transform.localRotation = Quaternion.identity;
+                       
 
     }
 

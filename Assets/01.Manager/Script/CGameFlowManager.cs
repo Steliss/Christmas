@@ -197,7 +197,7 @@ public class CGameFlowManager : MonoBehaviour
         }
 
         _currentGameIndex++;
-        GetLoadNextStage();
+        LoadNextStage();
 
 
     }
