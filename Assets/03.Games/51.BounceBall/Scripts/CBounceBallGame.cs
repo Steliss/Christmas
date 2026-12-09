@@ -7,7 +7,6 @@ public class CBounceBallGame : CMiniGame
     #region 인스펙터
 
     [SerializeField] private GameObject _ball;
-    [SerializeField] private GameObject _dog;
 
     #endregion
 
