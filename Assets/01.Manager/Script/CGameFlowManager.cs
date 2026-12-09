@@ -49,13 +49,13 @@ public class CGameFlowManager : MonoBehaviour
     {
         if(_stageDB == null || !_stageDB.ValidateData())
         {
-            Debug.LogError("[CGameFlowManager] StageDB°¡ Á¸ÀçÇÏÁö ¾Ê°Å³ª, µ¥ÀÌÅÍ°¡ ¾ø½À´Ï´Ù.");
+            Debug.LogError("[CGameFlowManager] StageDBê°€ ì¡´ì¬í•˜ì§€ ì•Šê±°ë‚˜, ë°ì´í„°ê°€ ì—†ìŠµë‹ˆë‹¤.");
             return;
         }
 
         if(_mgPool == null)
         {
-            Debug.LogError("[CGameFlowManager] _mgPoolÀÌ Á¸ÀçÇÏÁö ¾Ê°Å³ª, µ¥ÀÌÅÍ°¡ ¾ø½À´Ï´Ù.");
+            Debug.LogError("[CGameFlowManager] _mgPoolì´ ì¡´ì¬í•˜ì§€ ì•Šê±°ë‚˜, ë°ì´í„°ê°€ ì—†ìŠµë‹ˆë‹¤.");
             return;
         }
 
@@ -98,7 +98,7 @@ public class CGameFlowManager : MonoBehaviour
         _currentStage = _stageDB.GetStage(stageID);
         if(_currentStage == null)
         {
-            Debug.LogError($"[CGameFlowManager]StageID {stageID}¿¡ ÇØ´çÇÏ´Â StageSO°¡ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.");
+            Debug.LogError($"[CGameFlowManager]StageID {stageID}ì— í•´ë‹¹í•˜ëŠ” StageSOê°€ ì¡´ì¬í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.");
             return;
         }
 
@@ -113,21 +113,21 @@ public class CGameFlowManager : MonoBehaviour
     {
         if(_currentGO != null && _mgPool != null)
         {
-            // ÇöÀç ¹Ì´Ï°ÔÀÓ ÁøÇà ÁßÀÌ´Ï±î ´Ù½Ã Ç®¿¡ ³ÖÀÚ.
+            // í˜„ì¬ ë¯¸ë‹ˆê²Œì„ ì§„í–‰ ì¤‘ì´ë‹ˆê¹Œ ë‹¤ì‹œ í’€ì— ë„£ì.
             Unsubscribe(_currentGame);
             _currentGame = null;
             _mgPool.ReturnToPool(_currentGO);
             _currentGO = null;
            
-            Debug.Log("[CGameFlowManager] ÇöÀç ¹Ì´Ï°ÔÀÓÀÌ ÁøÇà ÁßÀÌ¾î¼­ Ç®¿¡ ´Ù½Ã Áı¾î ³Ö½À´Ï´Ù.");
+            Debug.Log("[CGameFlowManager] í˜„ì¬ ë¯¸ë‹ˆê²Œì„ì´ ì§„í–‰ ì¤‘ì´ì–´ì„œ í’€ì— ë‹¤ì‹œ ì§‘ì–´ ë„£ìŠµë‹ˆë‹¤.");
         }
 
         if (_currentStage == null) return;
 
-        // ÇöÀç ÀåÀÇ ¹Ì´Ï°ÔÀÓÀ» ¿Ï·á ÇÔ.
+        // í˜„ì¬ ì¥ì˜ ë¯¸ë‹ˆê²Œì„ì„ ì™„ë£Œ í•¨.
         if (_currentGameIndex >= _currentStage.GetMiniGameCount())
         {
-            Debug.Log($"[CGameFlowManager] StageID {_currentStage.StageID}ÀÇ ¸ğµç ¹Ì´Ï°ÔÀÓÀ» ¿Ï·áÇß½À´Ï´Ù.");
+            Debug.Log($"[CGameFlowManager] StageID {_currentStage.StageID}ì˜ ëª¨ë“  ë¯¸ë‹ˆê²Œì„ì„ ì™„ë£Œí–ˆìŠµë‹ˆë‹¤.");
             _isPlaying = false;
             OnStageEnded?.Invoke(_currentStage);
             return;
@@ -136,7 +136,7 @@ public class CGameFlowManager : MonoBehaviour
         _currentData = _currentStage.GetMiniGame(_currentGameIndex);
         if(_currentData == null || !_currentData.ValidateData())
         {
-            Debug.LogWarning($"[CGameFlowManager] StageID {_currentStage.StageID}ÀÇ ¹Ì´Ï°ÔÀÓ ÀÎµ¦½º {_currentGameIndex}¿¡ ÇØ´çÇÏ´Â MiniGameSO°¡ Á¸ÀçÇÏÁö ¾Ê°Å³ª, µ¥ÀÌÅÍ°¡ ¾ø½À´Ï´Ù.");
+            Debug.LogWarning($"[CGameFlowManager] StageID {_currentStage.StageID}ì˜ ë¯¸ë‹ˆê²Œì„ ì¸ë±ìŠ¤ {_currentGameIndex}ì— í•´ë‹¹í•˜ëŠ” MiniGameSOê°€ ì¡´ì¬í•˜ì§€ ì•Šê±°ë‚˜, ë°ì´í„°ê°€ ì—†ìŠµë‹ˆë‹¤.");
             return;
         }
 
@@ -146,7 +146,7 @@ public class CGameFlowManager : MonoBehaviour
         _currentGame = _currentGO.GetComponentInChildren<CMiniGame>();
         if(_currentGame == null)
         {
-            Debug.LogWarning($"[CGameFlowManager] ¹Ì´Ï°ÔÀÓ {_currentData.name}¿¡ CMiniGameÀÌ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.");
+            Debug.LogWarning($"[CGameFlowManager] ë¯¸ë‹ˆê²Œì„ {_currentData.name}ì— CMiniGameì´ ì¡´ì¬í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.");
             return;
         }
 
@@ -162,7 +162,7 @@ public class CGameFlowManager : MonoBehaviour
 
         OnTimerUpdated?.Invoke(_remainingTime);
         
-        // ¹Ì´Ï°ÔÀÓ ½ÃÀÛ
+        // ë¯¸ë‹ˆê²Œì„ ì‹œì‘
         Subscribe(_currentGame);
         OnMiniGameStarted?.Invoke(_currentData);
 

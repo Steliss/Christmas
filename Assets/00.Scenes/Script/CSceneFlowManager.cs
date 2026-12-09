@@ -19,7 +19,7 @@ public class CSceneFlowManager : MonoBehaviour
 
     public static CSceneFlowManager Instance { get; private set; }
 
-    [Header("¾À Á¤º¸")]
+    [Header("ì”¬ ì •ë³´")]
     [SerializeField] private string _title;
     [SerializeField] private string _playGame;
     [SerializeField] private string _gameChoice;
