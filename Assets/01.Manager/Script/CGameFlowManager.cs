@@ -71,7 +71,7 @@ public class CGameFlowManager : MonoBehaviour
     {
         if (_isPlaying == false || _currentData == null) return;
 
-        if(_currentData.TimeLimit > 0f)
+        if(_currentGame.GameTime > 0f)
         {
             _remainingTime -= Time.deltaTime;
             if(_remainingTime  < 0f)
@@ -156,7 +156,7 @@ public class CGameFlowManager : MonoBehaviour
         }
 
         
-        _remainingTime = _currentData.TimeLimit;
+        _remainingTime = _currentGame.GameTime;
         _isGameOver = false;
         _isPlaying = true;
 
