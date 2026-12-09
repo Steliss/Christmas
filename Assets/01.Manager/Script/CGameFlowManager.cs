@@ -143,7 +143,7 @@ public class CGameFlowManager : MonoBehaviour
         _currentGO = _mgPool.GetGame(_currentData.MiniGameID);
         if (_currentGO == null) return;
 
-        _currentGame = _currentGO.GetComponent<CMiniGame>();
+        _currentGame = _currentGO.GetComponentInChildren<CMiniGame>();
         if(_currentGame == null)
         {
             Debug.LogWarning($"[CGameFlowManager] 미니게임 {_currentData.name}에 CMiniGame이 존재하지 않습니다.");

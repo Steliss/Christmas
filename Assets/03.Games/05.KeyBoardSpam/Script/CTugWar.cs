@@ -22,20 +22,30 @@ public class CTugWar : CMiniGame
     #region 내부변수
     private int _playerPushCount = 0;
     private int __ComputerPushCount = 0;
-
+    private float _timeover = 0;
 
     #endregion
 
     private void Start()
     {
-        
+
 
     }
 
     private void Update()
     {
+        if(_playTime > _timeover)
+        {
 
-       
+            PlayingGame();
+            _playTime -= Time.deltaTime;
+
+            return;
+        }
+
+        WinGame();
+        LossGame();
+
     }
 
     private void ComputerPush()
@@ -58,13 +68,15 @@ public class CTugWar : CMiniGame
 
         _playerPushCount++;
 
-        
-
     }
 
 
     public override void StartGame()
     {
+        _pushTimer = 0f;
+        _playerPushCount = 0;
+        __ComputerPushCount = 0;
+
 
     }
 

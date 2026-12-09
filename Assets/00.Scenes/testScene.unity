@@ -288,8 +288,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3776f80eea35f14dba5c837e7f2bdbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _stageDB: {fileID: 0}
-  _mgPool: {fileID: 0}
+  _stageDB: {fileID: 11400000, guid: dd30ecd991459c64ba988e71eb13a88c, type: 2}
+  _mgPool: {fileID: 234484989}
   _lifeCount: 3
   _minigamePos: {fileID: 1256556384}
 --- !u!4 &1256556384
