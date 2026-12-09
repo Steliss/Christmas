@@ -40,6 +40,7 @@ public class StageDatabaseSO : ScriptableObject
     {
         if (_stages == null || _stages.Count == 0)
         {
+            Debug.LogError("StageDatabase가 비어 있습니다.");
             return false;
         }
 
@@ -47,8 +48,15 @@ public class StageDatabaseSO : ScriptableObject
         for (int i = 0; i < _stages.Count; i++)
         {
             StageSO stage = _stages[i];
-            if (stage == null || stage.StageID <= 0)
+            if (stage == null)
             {
+                Debug.LogError("StageSO 참조가 없습니다.");
+                return false;
+            }
+
+            if (stage.StageID <= 0)
+            {
+                Debug.LogError("StageID가 올바르지 않습니다.");
                 return false;
             }
 
@@ -56,6 +64,7 @@ public class StageDatabaseSO : ScriptableObject
             {
                 if (_stages[j].StageID == stage.StageID)
                 {
+                    Debug.LogError("StageID가 중복되었습니다.");
                     return false;
                 }
             }
@@ -63,13 +72,20 @@ public class StageDatabaseSO : ScriptableObject
             int miniGameCount = stage.GetMiniGameCount();
             if (miniGameCount == 0)
             {
+                Debug.LogError("미니게임 목록이 비어 있습니다.");
                 return false;
             }
 
             for (int index = 0; index < miniGameCount; index++)
             {
                 MiniGameSO miniGame = stage.GetMiniGame(index);
-                if (miniGame == null || !miniGame.ValidateData())
+                if (miniGame == null)
+                {
+                    Debug.LogError("MiniGameSO 참조가 없습니다.");
+                    return false;
+                }
+
+                if (!miniGame.ValidateData())
                 {
                     return false;
                 }
@@ -85,6 +101,7 @@ public class StageDatabaseSO : ScriptableObject
 
                     if (checkedMiniGames[j].MiniGameID == miniGame.MiniGameID)
                     {
+                        Debug.LogError("MiniGameID가 중복되었습니다.");
                         return false;
                     }
                 }
