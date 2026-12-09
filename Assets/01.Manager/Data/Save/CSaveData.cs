@@ -15,9 +15,7 @@ public class CSaveData
 
     #region 프로퍼티
     public bool IsPrologueCompleted => _isPrologueCompleted;
-    public List<int> ClearedStageIDs => _clearedStageIDs;
     public int PendingStoryStageID => _pendingStoryStageID;
-    public List<CDecorationSaveData> Decorations => _decorations;
     public bool IsEndingCompleted => _isEndingCompleted;
     #endregion
 
