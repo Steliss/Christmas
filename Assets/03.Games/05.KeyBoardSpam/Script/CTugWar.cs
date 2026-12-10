@@ -19,7 +19,7 @@ public class CTugWar : CMiniGame
 
     #endregion
 
-    #region ≥ª∫Œ∫Øºˆ
+    #region ÎÇ¥Î∂ÄÎ≥ÄÏàò
     private int _playerPushCount = 0;
     private int __ComputerPushCount = 0;
 
@@ -28,7 +28,8 @@ public class CTugWar : CMiniGame
 
     private void Start()
     {
-        
+
+        StartGame();
 
     }
 
@@ -65,6 +66,10 @@ public class CTugWar : CMiniGame
 
     public override void StartGame()
     {
+        _pushTimer = 0f;
+        _playerPushCount = 0;
+        __ComputerPushCount = 0;
+
 
     }
 
@@ -82,7 +87,7 @@ public class CTugWar : CMiniGame
     {
         if(_pushDiffer > 0)
         {
-            Debug.Log("¿Ã∞Â¥Ÿ.");
+            Debug.Log("Ïù¥Í≤ºÎã§.");
         }
 
     }
@@ -91,7 +96,7 @@ public class CTugWar : CMiniGame
     {
         if(_pushDiffer <= 0)
         {
-            Debug.Log("¡≥¥Ÿ.");
+            Debug.Log("Ï°åÎã§.");
         
         }
 
