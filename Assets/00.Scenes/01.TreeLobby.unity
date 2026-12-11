@@ -1816,8 +1816,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Ornaments Collected:0/10 Placed: 0/10 Unplaced:0'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: c6984d4050e6704499713c0c88b924bb, type: 2}
+  m_sharedMaterial: {fileID: 8987007976267788835, guid: c6984d4050e6704499713c0c88b924bb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
