@@ -12,7 +12,7 @@ public class CMiniGamePool : MonoBehaviour
     private readonly List<GameObject> _spawnGames = new List<GameObject>();
 
     /// <summary>
-    /// ¼±ÅÃÇÑ Àå(StageSO)¿¡ Æ÷ÇÔµÈ ¹Ì´Ï°ÔÀÓ ÇÁ¸®ÆÕµéÀ» ¹Ì¸® »ı¼ºÇØ µÎ´Â ÇÔ¼ö
+    /// ì„ íƒí•œ ì¥(StageSO)ì— í¬í•¨ëœ ë¯¸ë‹ˆê²Œì„ í”„ë¦¬íŒ¹ë“¤ì„ ë¯¸ë¦¬ ìƒì„±í•´ ë‘ëŠ” í•¨ìˆ˜
     /// </summary>
     public void PrewarmGame(StageSO stage)
     {
@@ -20,13 +20,13 @@ public class CMiniGamePool : MonoBehaviour
 
         if (stage == null)
         {
-            Debug.LogWarning("[CMiniGamePool] StageSOÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.");
+            Debug.LogWarning("[CMiniGamePool] StageSOì„ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.");
             return;
         }
 
         if (_pool == null)
         {
-            Debug.LogWarning("[CMiniGamePool] _pool TransformÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.");
+            Debug.LogWarning("[CMiniGamePool] _pool Transformì„ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.");
             return;
         }
 
@@ -37,7 +37,7 @@ public class CMiniGamePool : MonoBehaviour
             MiniGameSO mgData = stage.GetMiniGame(i);
             if(mgData == null || mgData.Prefab == null)
             {
-                Debug.LogWarning($"{mgData.name} or {mgData.Prefab}ÀÌ Á¸Àç ÇÏÁö ¾Ê½À´Ï´Ù.");
+                Debug.LogWarning($"{mgData.name} or {mgData.Prefab}ì´ ì¡´ì¬ í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.");
                 continue;
             }
 
@@ -59,7 +59,7 @@ public class CMiniGamePool : MonoBehaviour
     {
         if(string.IsNullOrEmpty(miniGameID))
         {
-            Debug.LogError("¹Ì´Ï°ÔÀÓ ID°¡ nullÀÔ´Ï´Ù.");
+            Debug.LogError("ë¯¸ë‹ˆê²Œì„ IDê°€ nullì…ë‹ˆë‹¤.");
             return null;
         }
 
@@ -72,7 +72,7 @@ public class CMiniGamePool : MonoBehaviour
             return instance;
         }
 
-        Debug.LogError($"¹Ì´Ï°ÔÀÓ ID {miniGameID}¿¡ ÇØ´çÇÏ´Â ¹Ì´Ï°ÔÀÓÀÌ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.");
+        Debug.LogError($"ë¯¸ë‹ˆê²Œì„ ID {miniGameID}ì— í•´ë‹¹í•˜ëŠ” ë¯¸ë‹ˆê²Œì„ì´ ì¡´ì¬í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.");
         return null;
 
     }
