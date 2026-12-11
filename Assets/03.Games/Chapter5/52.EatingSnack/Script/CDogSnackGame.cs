@@ -24,7 +24,6 @@ public class CDogSnackGame : CMiniGame
         _dogMove.onMetSnack += WinGame;
         _dogMove.onMetPoop += LossGame;
 
-        StartGame();
     }
 
 

@@ -21,7 +21,6 @@ public class CBrainGame : CMiniGame
         _dogMove.onAnswerSelected += CheckAnswer;
         _dogMove.onHitWall += LossGame;
 
-        StartGame();
     }
 
     private void OnDisable()
