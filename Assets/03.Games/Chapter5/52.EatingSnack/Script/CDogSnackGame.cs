@@ -16,7 +16,6 @@ public class CDogSnackGame : CMiniGame
     private void OnEnable()
     {
         _condition = EGameCondition.None;
-        _currentValue = 0f;
 
         _dog.SetActive(true);
         _dogFull.SetActive(false);
@@ -38,11 +37,6 @@ public class CDogSnackGame : CMiniGame
 
     public override void StartGame()
     {
-        if (_condition == EGameCondition.Playing)
-        {
-            return;
-        }
-
         _condition = EGameCondition.Ready;
 
         PlayingGame();

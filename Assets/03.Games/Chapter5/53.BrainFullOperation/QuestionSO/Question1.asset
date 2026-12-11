@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84f943bf7f5a2a946aa7ccfc994fd7a9, type: 3}
   m_Name: Question1
   m_EditorClassIdentifier: 
-  _question: 
-  _answerA: 
-  _answerB: 
+  _question: 2 + 2 x 2 = ?
+  _answerA: 6
+  _answerB: 8
   _correctAnswer: 0

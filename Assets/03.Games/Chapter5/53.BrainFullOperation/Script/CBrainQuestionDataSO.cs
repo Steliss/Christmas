@@ -7,7 +7,7 @@ public enum EBrainAnswer
 }
 
 [CreateAssetMenu(fileName = "NewQuestion", menuName = "MiniGame/Brain/Question")]
-public class CBrainQuestionData : ScriptableObject
+public class CBrainQuestionDataSO : ScriptableObject
 {
     [SerializeField, TextArea]
     private string _question;

@@ -4,6 +4,8 @@ public class CBrainDogMove : MonoBehaviour
 {
     #region 인스펙터
     [SerializeField] private float _moveSpeed = 5f;
+
+    [SerializeField] private GameObject _startPosition;
     #endregion
 
     #region 내부 변수
@@ -17,10 +19,18 @@ public class CBrainDogMove : MonoBehaviour
 
     private IInputCommand _rightDownCommand;
     private IInputCommand _rightUpCommand;
+
+    
+    #endregion
+
+    #region 이벤트
+    public event System.Action<EBrainAnswer> onAnswerSelected;
+    public event System.Action onHitWall;
     #endregion
 
     private void Awake()
     {
+
         _inputHub = FindFirstObjectByType<CInputCommandHub>();
 
         _leftDownCommand = new CActionCommand(() => _isLeftPressed = true);
@@ -78,5 +88,32 @@ public class CBrainDogMove : MonoBehaviour
 
         _inputHub.UnregisterDown(EKeyAction.D, _rightDownCommand);
         _inputHub.UnregisterUp(EKeyAction.D, _rightUpCommand);
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Enemy"))
+        {
+            Debug.Log("문 벽에 충돌");
+
+            onHitWall?.Invoke();
+
+            return;
+        }
+
+        if (other.TryGetComponent<CBrainAnswerZone>(out var answerZone))
+        {
+            Debug.Log($"선택한 문 : {answerZone.Answer}");
+
+            onAnswerSelected?.Invoke(answerZone.Answer);
+        }
+    }
+
+    public void ResetPosition()
+    {
+        gameObject.transform.position = _startPosition.transform.position;
+
+        _isLeftPressed = false;
+        _isRightPressed = false;
     }
 }
