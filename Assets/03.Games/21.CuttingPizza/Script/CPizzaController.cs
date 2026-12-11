@@ -14,11 +14,6 @@ public class CPizzaController : CMiniGame
 
     private float _totalArea;
 
-    private void Awake()
-    {
-        StartGame();
-    }
-
     private void OnEnable()
     {
         _cut.OnCutRequested += CutPieces;

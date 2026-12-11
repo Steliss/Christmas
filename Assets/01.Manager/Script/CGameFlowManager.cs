@@ -1,7 +1,9 @@
 
+using Cysharp.Threading.Tasks;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 
 public class CGameFlowManager : MonoBehaviour
@@ -14,6 +16,9 @@ public class CGameFlowManager : MonoBehaviour
     [Header("Setting")]
     [SerializeField] private int _lifeCount = 3;
     [SerializeField] private Transform _minigamePos;
+
+    [Header("Result Window")]
+    [SerializeField] private CGameResult _gameResult;
 
     #endregion
 
@@ -29,8 +34,6 @@ public class CGameFlowManager : MonoBehaviour
     #endregion
 
 
-
-
     #region Internal Variables
     private StageSO _currentStage;
     private MiniGameSO _currentData;
@@ -43,8 +46,16 @@ public class CGameFlowManager : MonoBehaviour
     private bool _isPlaying;
     private bool _isGameOver;
 
+    private readonly CancellationTokenSource _resultCts = new CancellationTokenSource();
     #endregion
 
+
+    private void OnDestroy()
+    {
+        _resultCts.Cancel();
+        _resultCts.Dispose();
+
+    }
     void Start()
     {
         if(_stageDB == null || !_stageDB.ValidateData())
@@ -84,7 +95,7 @@ public class CGameFlowManager : MonoBehaviour
             if(_remainingTime <= 0f && _isGameOver == false)
             {
                 _isGameOver = true;
-                ReportResult(false);
+                ReportResult(false, true).Forget();
             }
         }
         
@@ -170,30 +181,44 @@ public class CGameFlowManager : MonoBehaviour
 
     }
 
-    private void ReportResult(bool isSuccess)
+    private async UniTask ReportResult(bool isSuccess, bool timeOut = false)
     {
         if (_isPlaying == false) return;
         _isPlaying = false;
 
+        if(timeOut)
+        {
+            _currentGame.LossGame();
+        }
+
+
         OnMiniGameEnded?.Invoke(_currentData, isSuccess);
+
         if(isSuccess == false)
         {
             _currentLives--;
             OnLifeChanged?.Invoke(_currentLives, _lifeCount);
+                 
+        }
 
-            if(_currentLives <= 0)
+        CancellationToken token = _resultCts.Token;
+        await _gameResult.ShowResult(isSuccess, timeOut, token);
+
+        if (token.IsCancellationRequested) return;
+
+
+        if (isSuccess == false && _currentLives <= 0)
+        {
+            if (_currentGO != null && _mgPool != null)
             {
-                if(_currentGO != null && _mgPool != null)
-                {
-                    Unsubscribe(_currentGame);
-                    _mgPool.ReturnToPool(_currentGO);
-                    _currentGO = null;
-                    _currentGame = null;
-                }
-
-                OnGameOver?.Invoke();
-                return;
+                Unsubscribe(_currentGame);
+                _mgPool.ReturnToPool(_currentGO);
+                _currentGO = null;
+                _currentGame = null;
             }
+
+            OnGameOver?.Invoke();
+            return;
         }
 
         _currentGameIndex++;
@@ -201,6 +226,9 @@ public class CGameFlowManager : MonoBehaviour
 
 
     }
+
+
+
 
     private void Subscribe(CMiniGame game)
     {
@@ -222,7 +250,7 @@ public class CGameFlowManager : MonoBehaviour
 
     private void HandleMiniGameEnd(bool isWin)
     {
-        ReportResult(isWin);
+        ReportResult(isWin).Forget();
     }
 
 }
