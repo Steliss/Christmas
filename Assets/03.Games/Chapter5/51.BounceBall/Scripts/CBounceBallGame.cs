@@ -37,7 +37,7 @@ public class CBounceBallGame : CMiniGame
 
     public override void StartGame()
     {
-        if (_condition != EGameCondition.Ready && _condition != EGameCondition.Playing)
+        if (_condition == EGameCondition.Playing)
         {
             return;
         }
@@ -63,6 +63,7 @@ public class CBounceBallGame : CMiniGame
             return;
         }
 
+        Debug.Log("승리");
         _condition = EGameCondition.Win;
         NotifyGameEnd(true);
     }
