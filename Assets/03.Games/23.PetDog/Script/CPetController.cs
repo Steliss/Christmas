@@ -32,17 +32,6 @@ public class CPetController : CMiniGame
         _petDrag.SetCanPet(false);
     }
 
-    // Test
-    private void Start()
-    {
-        if (_condition == EGameCondition.None)
-        {
-            StartGame();
-            PlayingGame();
-        }
-    }
-
-
     private void Update()
     {
         if (_condition != EGameCondition.Playing)
@@ -72,6 +61,8 @@ public class CPetController : CMiniGame
         _petDrag.SetCanPet(false);
 
         ChangeSprite(_defaultSprite);
+
+        PlayingGame();
     }
 
     public override void PlayingGame()

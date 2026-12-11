@@ -45,16 +45,6 @@ public class CDirtyController : CMiniGame
         }
     }
 
-    // Test
-    private void Start()
-    {
-        if (_condition == EGameCondition.None)
-        {
-            StartGame();
-            PlayingGame();
-        }
-    }
-
     private void Update()
     {
         if (_condition != EGameCondition.Playing)
@@ -102,6 +92,8 @@ public class CDirtyController : CMiniGame
 
         _isPrepared = true;
         _condition = EGameCondition.Ready;
+
+        PlayingGame();
     }
 
     public override void PlayingGame()
