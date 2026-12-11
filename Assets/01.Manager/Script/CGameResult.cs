@@ -13,7 +13,7 @@ public class CGameResult : MonoBehaviour
             
     public async UniTask ShowResult(bool isSuccess, bool timeOut, CancellationToken token)
     {
-        _message.text = isSuccess ? "성공" : timeOut ? "시간 초과!" : "실패";
+        _message.text = isSuccess ? "Success" : timeOut ? "Time Over!" : "Failure";
         _resultView.SetActive(true);
 
         try
