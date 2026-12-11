@@ -16,8 +16,9 @@ public class CTugWar : CMiniGame
 
     private int _playerPushCount;
     private int _computerPushCount;
-    private Animator _heroAnimator;
-    private Animator _goldenDogAnimator;
+
+    private Animator _MinAnimator;
+    private Animator _KongEAnimator;
 
     private void Start()
     {
@@ -41,9 +42,9 @@ public class CTugWar : CMiniGame
         {
             _computerPushCount++;
             _pushTimer = 0f;
-            if (_goldenDogAnimator != null)
+            if (_KongEAnimator != null)
             {
-                _goldenDogAnimator.Play("Base Layer.Pull", 0, 0f);
+                _KongEAnimator.Play("Base Layer.Pull", 0, 0f);
             }
         }
 
@@ -58,9 +59,9 @@ public class CTugWar : CMiniGame
         }
 
         _playerPushCount++;
-        if (_heroAnimator != null)
+        if (_MinAnimator != null)
         {
-            _heroAnimator.Play("Base Layer.Pull", 0, 0f);
+            _MinAnimator.Play("Base Layer.Pull", 0, 0f);
         }
     }
 
@@ -70,16 +71,16 @@ public class CTugWar : CMiniGame
         _playerPushCount = 0;
         _computerPushCount = 0;
         _pushDiffer = 0;
-        _heroAnimator = _player != null ? _player.GetComponent<Animator>() : null;
-        _goldenDogAnimator = _Computer != null ? _Computer.GetComponent<Animator>() : null;
+        _MinAnimator = _player != null ? _player.GetComponent<Animator>() : null;
+        _KongEAnimator = _Computer != null ? _Computer.GetComponent<Animator>() : null;
 
-        if (_heroAnimator != null)
+        if (_MinAnimator != null)
         {
-            _heroAnimator.Play("Base Layer.Idle", 0, 0f);
+            _MinAnimator.Play("Base Layer.Idle", 0, 0f);
         }
-        if (_goldenDogAnimator != null)
+        if (_KongEAnimator != null)
         {
-            _goldenDogAnimator.Play("Base Layer.Idle", 0, 0f);
+            _KongEAnimator.Play("Base Layer.Idle", 0, 0f);
         }
         _condition = EGameCondition.Playing;
     }
