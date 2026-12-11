@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e538accc8d02de438d717b6403ec96a, type: 3}
   m_Name: MiniGame 5
   m_EditorClassIdentifier: 
-  _miniGameID: MiniGame0205
+  _miniGameID: MiniGame0206
   _miniGameName: SmellSmoke
   _controlGuide: 
   _rulesDescription: 

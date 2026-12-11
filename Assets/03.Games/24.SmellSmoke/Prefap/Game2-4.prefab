@@ -14777,9 +14777,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _smokePrefab: {fileID: 7105239865155560372}
-  _spawnInterval: 1
-  _maxSmokeCount: 13
-  _spawnY: -6
+  _spawnInterval: 0.2
+  _maxSmokeCount: 20
+  _spawnY: -5
   _minSpawnX: 0
   _maxSpawnX: 5
 --- !u!1 &5996470905823047125
