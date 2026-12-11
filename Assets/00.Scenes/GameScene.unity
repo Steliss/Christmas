@@ -481,7 +481,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &764517379
 RectTransform:
   m_ObjectHideFlags: 0
@@ -709,7 +709,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _resultView: {fileID: 764517378}
   _message: {fileID: 354113529}
-  _nextStage: {fileID: 1972842288}
+  _nextBt: {fileID: 1972842288}
+  _buttonText: {fileID: 1108272141}
 --- !u!114 &1509343434
 MonoBehaviour:
   m_ObjectHideFlags: 0
