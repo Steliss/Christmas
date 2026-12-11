@@ -13,7 +13,8 @@ public class CRamenController : CMiniGame
         EKeyAction.W, EKeyAction.A, EKeyAction.S, EKeyAction.D
     };
 
-    private CKeyboardManager _keyboardManager;
+    private CInputCommandHub _inputHub;
+    private IInputCommand[] _downCommands;
     private EKeyAction _answerKey;
     #endregion
 
@@ -27,24 +28,36 @@ public class CRamenController : CMiniGame
         {
             Debug.LogError("라면 요리의 정답 키 표시가 연결되지 않았습니다.");
             enabled = false;
+            return;
+        }
+
+        _downCommands = new IInputCommand[_questionKeys.Length];
+        for (int i = 0; i < _questionKeys.Length; i++)
+        {
+            EKeyAction key = _questionKeys[i];
+            _downCommands[i] = new CActionCommand(() => HandleKeyDown(key));
         }
     }
 
     private void OnEnable()
     {
         _condition = EGameCondition.None;
-        ConnectKeyboard();
+        RegisterInput();
     }
 
     private void OnDisable()
     {
-        if (_keyboardManager == null)
+        if (_inputHub == null)
         {
             return;
         }
 
-        _keyboardManager.OnKeyDown -= HandleKeyDown;
-        _keyboardManager = null;
+        for (int i = 0; i < _questionKeys.Length; i++)
+        {
+            _inputHub.UnregisterDown(_questionKeys[i], _downCommands[i]);
+        }
+
+        _inputHub = null;
     }
 
     public override void StartGame()
@@ -67,10 +80,10 @@ public class CRamenController : CMiniGame
             return;
         }
 
-        ConnectKeyboard();
-        if (_keyboardManager == null || !_keyboardManager.isActiveAndEnabled)
+        RegisterInput();
+        if (_inputHub == null || !_inputHub.isActiveAndEnabled)
         {
-            Debug.LogError("키보드 매니저가 준비되지 않았습니다.");
+            Debug.LogError("입력 커맨드 허브가 준비되지 않았습니다.");
             return;
         }
 
@@ -101,17 +114,22 @@ public class CRamenController : CMiniGame
         NotifyGameEnd(false);
     }
 
-    private void ConnectKeyboard()
+    private void RegisterInput()
     {
-        if (_keyboardManager != null)
+        if (_inputHub != null)
         {
             return;
         }
 
-        _keyboardManager = FindFirstObjectByType<CKeyboardManager>();
-        if (_keyboardManager != null)
+        _inputHub = FindFirstObjectByType<CInputCommandHub>();
+        if (_inputHub == null)
         {
-            _keyboardManager.OnKeyDown += HandleKeyDown;
+            return;
+        }
+
+        for (int i = 0; i < _questionKeys.Length; i++)
+        {
+            _inputHub.RegisterDown(_questionKeys[i], _downCommands[i]);
         }
     }
 
@@ -123,7 +141,7 @@ public class CRamenController : CMiniGame
 
     private void HandleKeyDown(EKeyAction key)
     {
-        if (_condition != EGameCondition.Playing || key != _answerKey)
+        if (!isActiveAndEnabled || _condition != EGameCondition.Playing || key != _answerKey)
         {
             return;
         }
