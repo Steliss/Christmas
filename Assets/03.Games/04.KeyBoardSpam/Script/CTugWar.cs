@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+
 
 public class CTugWar : CMiniGame
 {
@@ -17,8 +19,30 @@ public class CTugWar : CMiniGame
     private int _playerPushCount;
     private int _computerPushCount;
 
+    private CGameFlowManager _GFM;
+
     private Animator _MinAnimator;
     private Animator _KongEAnimator;
+
+
+    private void OnEnable()
+    {
+        _GFM = FindObjectOfType<CGameFlowManager>();
+        if(_GFM != null)
+        {
+            _GFM.OnTimerUpdated += HandleTimerUpdated;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if(_GFM != null)
+        {
+            _GFM.OnTimerUpdated -= HandleTimerUpdated;
+        }
+
+    }
+
 
     private void Start()
     {
@@ -53,7 +77,7 @@ public class CTugWar : CMiniGame
 
     private void PlayerPush()
     {
-        if (!Input.GetKeyDown(KeyCode.Space))
+        if (Keyboard.current?.spaceKey.wasPressedThisFrame != true)
         {
             return;
         }
@@ -95,23 +119,35 @@ public class CTugWar : CMiniGame
     public override void WinGame()
     {
         _condition = EGameCondition.Win;
-        if (_pushDiffer > 0)
-        {
-            Debug.Log("이겼다.");
-        }
+      
+        NotifyGameEnd(true);
     }
 
     public override void LossGame()
     {
         _condition = EGameCondition.Loss;
-        if (_pushDiffer <= 0)
-        {
-            Debug.Log("졌다.");
-        }
-        else if (_playTime <= 0)
-        {
-            Debug.Log("TimeOver");
-        }
+  
+        NotifyGameEnd(false);
     }
+
+    private void HandleTimerUpdated(float remainingTime)
+    {
+        if(_condition != EGameCondition.Playing || remainingTime > 0f)
+        {
+            return;
+        }
+
+        if (_playerPushCount > _computerPushCount)
+        {
+            WinGame();
+        }
+
+        else 
+            LossGame();
+
+
+    }
+
+
 }
 
