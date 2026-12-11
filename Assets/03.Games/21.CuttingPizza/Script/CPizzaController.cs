@@ -38,7 +38,7 @@ public class CPizzaController : CMiniGame
         _cut.SetCanCut(false);
         _cut.Setting();
 
-        _targetValue = Random.Range(2, 7);
+        _targetValue = Random.Range(2, 5);
         _currentValue = 0f;
 
         // 보관 중인 최초 원판을 다시 사용
@@ -79,9 +79,6 @@ public class CPizzaController : CMiniGame
 
         GameEnd();
         NotifyGameEnd(true);
-
-        // ※ TODO : Test
-        StartGame();
     }
 
     public override void LossGame()
@@ -95,9 +92,6 @@ public class CPizzaController : CMiniGame
 
         GameEnd();
         NotifyGameEnd(false);
-
-        // ※ TODO : Test
-        StartGame();
     }
 
     private void GameEnd()

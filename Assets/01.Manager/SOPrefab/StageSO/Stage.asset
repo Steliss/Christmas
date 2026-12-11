@@ -16,11 +16,12 @@ MonoBehaviour:
   _stageName: second
   _sceneInfo: testScene
   _miniGames:
-  - {fileID: 11400000, guid: ff028cec4cab9a44385ccb26ac2bc386, type: 2}
-  - {fileID: 11400000, guid: ef5e0529202c3fd4097cf6d1ec362601, type: 2}
-  - {fileID: 11400000, guid: fccce817c8137854e98810b190d80627, type: 2}
-  - {fileID: 11400000, guid: 40c832efc16d08947ab6c55d6417e09a, type: 2}
-  - {fileID: 11400000, guid: 29f2c44d204c9e843af5543237a50c04, type: 2}
   - {fileID: 11400000, guid: 88c3d28afbaefd24f8612a5864a533b8, type: 2}
   - {fileID: 11400000, guid: d9f9eee5779e8164ea519790c2831909, type: 2}
   - {fileID: 11400000, guid: 407d239fe31f5a24198bbfd4dce1d44d, type: 2}
+  - {fileID: 11400000, guid: 40c832efc16d08947ab6c55d6417e09a, type: 2}
+  - {fileID: 11400000, guid: 29f2c44d204c9e843af5543237a50c04, type: 2}
+  - {fileID: 11400000, guid: ef5e0529202c3fd4097cf6d1ec362601, type: 2}
+  - {fileID: 11400000, guid: fccce817c8137854e98810b190d80627, type: 2}
+  - {fileID: 11400000, guid: 5a9b9dfc29c2e8a44b872fdf3cf93989, type: 2}
+  - {fileID: 11400000, guid: ff028cec4cab9a44385ccb26ac2bc386, type: 2}
