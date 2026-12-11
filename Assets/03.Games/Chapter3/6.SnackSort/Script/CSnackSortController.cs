@@ -71,6 +71,7 @@ public class CSnackSortController : CMiniGame
         _condition = EGameCondition.Ready;
         GenerateQuestion();
         UpdateSnackVisual();
+        PlayingGame();
     }
 
     public override void PlayingGame()

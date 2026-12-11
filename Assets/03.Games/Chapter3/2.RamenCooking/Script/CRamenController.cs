@@ -71,6 +71,7 @@ public class CRamenController : CMiniGame
         _condition = EGameCondition.Ready;
         GenerateQuestion();
         UpdateQuestionText();
+        PlayingGame();
     }
 
     public override void PlayingGame()
