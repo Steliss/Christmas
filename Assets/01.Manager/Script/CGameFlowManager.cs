@@ -201,13 +201,15 @@ public class CGameFlowManager : MonoBehaviour
                  
         }
 
+        bool noLives = !isSuccess && _currentLives <= 0;
+
         CancellationToken token = _resultCts.Token;
-        await _gameResult.ShowResult(isSuccess, timeOut, token);
+        await _gameResult.ShowResult(isSuccess, timeOut, token, noLives);
 
         if (token.IsCancellationRequested) return;
 
 
-        if (isSuccess == false && _currentLives <= 0)
+       if (noLives)
         {
             if (_currentGO != null && _mgPool != null)
             {
@@ -218,10 +220,19 @@ public class CGameFlowManager : MonoBehaviour
             }
 
             OnGameOver?.Invoke();
+
+            _currentLives = _lifeCount;
+            OnLifeChanged?.Invoke(_currentLives,_lifeCount);
+
+            StartStage(1);
             return;
         }
 
-        _currentGameIndex++;
+        if(isSuccess == true)
+        {
+            _currentGameIndex++;
+
+        }
         LoadNextStage();
 
 
