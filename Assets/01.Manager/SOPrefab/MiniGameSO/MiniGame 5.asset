@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MiniGame 5
   m_EditorClassIdentifier: 
   _miniGameID: MiniGame0401
-  _miniGameName: TugWar
-  _controlGuide: 
+  _miniGameName: "\uC904\uB2E4\uB9AC\uAE30"
+  _controlGuide: "\uC2A4\uD398\uC774\uC2A4\uBC14 \uC5F0\uD0C0\uB584\uB824"
   _rulesDescription: 
   _prefab: {fileID: 8256718923094659341, guid: 73847709aed049a48b1aae7cc858688f, type: 3}
