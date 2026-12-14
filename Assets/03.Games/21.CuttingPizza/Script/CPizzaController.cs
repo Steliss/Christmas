@@ -92,6 +92,7 @@ public class CPizzaController : CMiniGame
 
         GameEnd();
         NotifyGameEnd(false);
+
     }
 
     private void GameEnd()
