@@ -39,8 +39,11 @@ public class CCleanFloor : CMiniGame
 
     public override void StartGame()
     {
+        _condition = EGameCondition.None;
 
 
+
+        _condition = EGameCondition.Ready;
         PlayingGame();
     }
 
@@ -62,6 +65,7 @@ public class CCleanFloor : CMiniGame
             return;
         }
 
+        _maidFail.transform.position = _maid.transform.position;
         _maid.SetActive(false);
         _maidFail.SetActive(true);
 
@@ -76,7 +80,7 @@ public class CCleanFloor : CMiniGame
             return;
         }
 
-
+        _maidSuccess.transform.position = _maid.transform.position;
         _maid.SetActive(false);
         _maidSuccess.SetActive(true);
 
