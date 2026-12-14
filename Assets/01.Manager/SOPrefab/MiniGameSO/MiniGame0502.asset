@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e538accc8d02de438d717b6403ec96a, type: 3}
-  m_Name: MiniGame 6
+  m_Name: MiniGame0502
   m_EditorClassIdentifier: 
-  _miniGameID: MiniGame0504
-  _miniGameName: CleaningRug
+  _miniGameID: MiniGame0502
+  _miniGameName: EatingSnackGame
   _controlGuide: 
   _rulesDescription: 
-  _prefab: {fileID: 5940855428457814413, guid: a587ee7e9df6364498a0b5b8a80b1a7b, type: 3}
+  _prefab: {fileID: 1675098156732440348, guid: d2f0793ffdeac2b4682350387a32e9e9, type: 3}
