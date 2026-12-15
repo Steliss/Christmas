@@ -16,6 +16,7 @@ MonoBehaviour:
   _stageName: second
   _sceneInfo: testScene
   _miniGames:
+  - {fileID: 11400000, guid: 4ac129c4a23624343996696cd43bcabc, type: 2}
   - {fileID: 11400000, guid: 2b5a589892e40a84498dba68ff4f46f6, type: 2}
   - {fileID: 11400000, guid: 410994975d2474d45a1d22ee423506f0, type: 2}
   - {fileID: 11400000, guid: ff028cec4cab9a44385ccb26ac2bc386, type: 2}
