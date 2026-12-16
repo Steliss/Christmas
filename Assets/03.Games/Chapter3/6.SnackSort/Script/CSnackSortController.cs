@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class CSnackSortController : CMiniGame
 {
@@ -13,9 +14,14 @@ public class CSnackSortController : CMiniGame
         EKeyAction.A, EKeyAction.W, EKeyAction.D
     };
 
+    private Key[] _keyboardKeys = { Key.A, Key.W, Key.D };
+    private bool[] _heldKeys = new bool[3];
     private CInputCommandHub _inputHub;
     private IInputCommand[] _downCommands;
+    private IInputCommand[] _upCommands;
     private int _questionIndex;
+    private int _pressedIndex = -1;
+    private bool _multipleKeys;
     #endregion
 
     #region 프로퍼티
@@ -32,32 +38,20 @@ public class CSnackSortController : CMiniGame
         }
 
         _downCommands = new IInputCommand[_questionKeys.Length];
+        _upCommands = new IInputCommand[_questionKeys.Length];
         for (int i = 0; i < _questionKeys.Length; i++)
         {
-            EKeyAction key = _questionKeys[i];
-            _downCommands[i] = new CActionCommand(() => HandleKeyDown(key));
+            int keyIndex = i;
+            _downCommands[i] = new CActionCommand(() => HandleKeyDown(keyIndex));
+            _upCommands[i] = new CActionCommand(() => HandleKeyUp(keyIndex));
         }
-    }
-
-    private void OnEnable()
-    {
-        _condition = EGameCondition.None;
-        RegisterInput();
     }
 
     private void OnDisable()
     {
-        if (_inputHub == null)
-        {
-            return;
-        }
-
-        for (int i = 0; i < _questionKeys.Length; i++)
-        {
-            _inputHub.UnregisterDown(_questionKeys[i], _downCommands[i]);
-        }
-
-        _inputHub = null;
+        _condition = EGameCondition.None;
+        ClearPendingInput();
+        UnregisterInput();
     }
 
     public override void StartGame()
@@ -69,6 +63,7 @@ public class CSnackSortController : CMiniGame
 
         _currentValue = 0f;
         _condition = EGameCondition.Ready;
+        ClearPendingInput();
         GenerateQuestion();
         UpdateSnackVisual();
         PlayingGame();
@@ -88,6 +83,12 @@ public class CSnackSortController : CMiniGame
             return;
         }
 
+        // 시작 전에 누른 키는 새 입력으로 세지 않는다.
+        Keyboard keyboard = Keyboard.current;
+        for (int i = 0; i < _heldKeys.Length; i++)
+        {
+            _heldKeys[i] = keyboard != null && keyboard[_keyboardKeys[i]].isPressed;
+        }
         _condition = EGameCondition.Playing;
     }
 
@@ -99,20 +100,26 @@ public class CSnackSortController : CMiniGame
         }
 
         _condition = EGameCondition.Win;
-        _currentSnack.sprite = null;
-        NotifyGameEnd(true);
+        FinishGame(true);
     }
 
     public override void LossGame()
     {
-        if (_condition != EGameCondition.Playing)
+        if (_condition != EGameCondition.Playing && _condition != EGameCondition.Ready)
         {
             return;
         }
 
         _condition = EGameCondition.Loss;
+        FinishGame(false);
+    }
+
+    private void FinishGame(bool won)
+    {
+        ClearPendingInput();
+        UnregisterInput();
         _currentSnack.sprite = null;
-        NotifyGameEnd(false);
+        NotifyGameEnd(won);
     }
 
     private void RegisterInput()
@@ -122,7 +129,22 @@ public class CSnackSortController : CMiniGame
             return;
         }
 
-        _inputHub = FindFirstObjectByType<CInputCommandHub>();
+        CInputCommandHub inputHub = FindFirstObjectByType<CInputCommandHub>();
+        if (inputHub == null || !inputHub.isActiveAndEnabled)
+        {
+            return;
+        }
+
+        _inputHub = inputHub;
+        for (int i = 0; i < _questionKeys.Length; i++)
+        {
+            _inputHub.RegisterDown(_questionKeys[i], _downCommands[i]);
+            _inputHub.RegisterUp(_questionKeys[i], _upCommands[i]);
+        }
+    }
+
+    private void UnregisterInput()
+    {
         if (_inputHub == null)
         {
             return;
@@ -130,8 +152,10 @@ public class CSnackSortController : CMiniGame
 
         for (int i = 0; i < _questionKeys.Length; i++)
         {
-            _inputHub.RegisterDown(_questionKeys[i], _downCommands[i]);
+            _inputHub.UnregisterDown(_questionKeys[i], _downCommands[i]);
+            _inputHub.UnregisterUp(_questionKeys[i], _upCommands[i]);
         }
+        _inputHub = null;
     }
 
     private void GenerateQuestion()
@@ -139,10 +163,50 @@ public class CSnackSortController : CMiniGame
         _questionIndex = Random.Range(0, _questionKeys.Length);
     }
 
-    private void HandleKeyDown(EKeyAction key)
+    private void HandleKeyDown(int keyIndex)
     {
-        if (!isActiveAndEnabled || _condition != EGameCondition.Playing || key != AnswerKey)
+        if (_condition != EGameCondition.Playing || _heldKeys[keyIndex])
         {
+            return;
+        }
+
+        for (int i = 0; i < _heldKeys.Length; i++)
+        {
+            if (_heldKeys[i])
+            {
+                _multipleKeys = true;
+                break;
+            }
+        }
+        _heldKeys[keyIndex] = true;
+
+        if (_pressedIndex == -1)
+        {
+            _pressedIndex = keyIndex;
+        }
+        else if (_pressedIndex != keyIndex)
+        {
+            _multipleKeys = true;
+        }
+    }
+
+    private void HandleKeyUp(int keyIndex)
+    {
+        _heldKeys[keyIndex] = false;
+    }
+
+    private void LateUpdate()
+    {
+        if (_condition != EGameCondition.Playing || _pressedIndex == -1)
+        {
+            return;
+        }
+
+        bool correct = !_multipleKeys && _pressedIndex == _questionIndex;
+        ClearPendingInput();
+        if (!correct)
+        {
+            LossGame();
             return;
         }
 
@@ -155,6 +219,12 @@ public class CSnackSortController : CMiniGame
 
         GenerateQuestion();
         UpdateSnackVisual();
+    }
+
+    private void ClearPendingInput()
+    {
+        _pressedIndex = -1;
+        _multipleKeys = false;
     }
 
     private void UpdateSnackVisual()
