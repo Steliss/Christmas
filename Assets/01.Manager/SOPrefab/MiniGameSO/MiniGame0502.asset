@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e538accc8d02de438d717b6403ec96a, type: 3}
-  m_Name: MiniGame 4
+  m_Name: MiniGame0502
   m_EditorClassIdentifier: 
-  _miniGameID: MiniGame0205
+  _miniGameID: MiniGame0502
   _miniGameName: EatingSnackGame
   _controlGuide: 
   _rulesDescription: 
