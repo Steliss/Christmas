@@ -48,9 +48,14 @@ public abstract class CCleanSurface : MonoBehaviour
             return false;
         }
 
-        // 자식이 매번 판정 기준 이미지를 반환
+        // 판정 이미지를 반환
         OriginalSprite = OnInitialize();
-        if (OriginalSprite == null || OriginalSprite.packed || !OriginalSprite.texture.isReadable)
+        if (OriginalSprite == null)
+        {
+            return false;
+        }
+
+        if (OriginalSprite.packed || !OriginalSprite.texture.isReadable)
         {
             Debug.LogError("판정용 Sprite는 아틀라스에 패킹하지 않고 Read/Write를 활성화해 주세요.", this);
             return false;

@@ -32,7 +32,6 @@ public class CCleanDogController : CMiniGame
         }
         else if (!_surface.Initialize())
         {
-            Debug.LogWarning("거품이 생성되지 않았습니다");
             return;
         }
 
