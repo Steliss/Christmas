@@ -7,12 +7,6 @@ public class CCleanDogController : CMiniGame
     [SerializeField] private CCleanDogTool _tool;
 
 
-    private void Start()
-    {
-        StartGame();
-    }
-
-
     public override void StartGame()
     {
         _condition = EGameCondition.Ready;

@@ -107,7 +107,7 @@ public class CPetEmotion : MonoBehaviour
     }
 
     // 드래그 판정과 최신 마우스 위치 수신
-    private void SetEmotion(ECondition condition, Vector2 worldPos)
+    public void SetEmotion(ECondition condition, Vector2 worldPos)
     {
         _condition = condition;
         _worldPos = worldPos;
