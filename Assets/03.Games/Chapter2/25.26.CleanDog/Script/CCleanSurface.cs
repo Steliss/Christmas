@@ -88,6 +88,17 @@ public abstract class CCleanSurface : MonoBehaviour
     }
 
 
+    public bool ContainsPoint(Vector2 worldPosition)
+    {
+        if (!IsInitialized) return false;
+
+        Vector3 point = _targetRenderer.transform.InverseTransformPoint(worldPosition) - InitialBounds.min;
+        int x = Mathf.FloorToInt(point.x * _resolution / InitialBounds.size.x);
+        int y = Mathf.FloorToInt(point.y * _resolution / InitialBounds.size.y);
+        return x >= 0 && x < _resolution && y >= 0 && y < _resolution
+            && _weights[y * _resolution + x] > 0f;
+    }
+
     // 각 칸에 가중치 계산
     private void BuildWeights()
     {
