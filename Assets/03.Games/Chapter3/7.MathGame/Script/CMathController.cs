@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 public class CMathController : CMiniGame
 {
@@ -25,6 +26,7 @@ public class CMathController : CMiniGame
     private int _right;
     private int _answer;
     private string _symbol;
+    private int _inputStartFrame;
     #endregion
 
     private void Awake()
@@ -71,6 +73,8 @@ public class CMathController : CMiniGame
         }
 
         _condition = EGameCondition.Playing;
+        _inputStartFrame = Time.frameCount;
+        CheckNumberInput();
     }
 
     public override void WinGame()
@@ -136,21 +140,48 @@ public class CMathController : CMiniGame
             return;
         }
 
+        int inputNumber = -1;
+        int activeKeyCount = 0;
         for (int number = 0; number < _numberKeys.Length; number++)
         {
-            if (keyboard[_numberKeys[number]].wasPressedThisFrame ||
-                keyboard[_numpadKeys[number]].wasPressedThisFrame)
+            KeyControl numberKey = keyboard[_numberKeys[number]];
+            KeyControl numpadKey = keyboard[_numpadKeys[number]];
+            bool numberPressed = numberKey.wasPressedThisFrame;
+            bool numpadPressed = numpadKey.wasPressedThisFrame;
+
+            if (numberPressed || numberKey.isPressed)
             {
-                CheckAnswer(number);
-                return;
+                activeKeyCount++;
+            }
+            if (numpadPressed || numpadKey.isPressed)
+            {
+                activeKeyCount++;
+            }
+            if (numberPressed || numpadPressed)
+            {
+                inputNumber = number;
             }
         }
+
+        if (Time.frameCount == _inputStartFrame || inputNumber == -1)
+        {
+            return;
+        }
+
+        if (activeKeyCount > 1)
+        {
+            LossGame();
+            return;
+        }
+
+        CheckAnswer(inputNumber);
     }
 
     private void CheckAnswer(int number)
     {
         if (number != _answer)
         {
+            LossGame();
             return;
         }
 
