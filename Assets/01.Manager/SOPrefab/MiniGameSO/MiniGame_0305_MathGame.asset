@@ -10,11 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e538accc8d02de438d717b6403ec96a, type: 3}
-  m_Name: MiniGame_0307_MathGame
+  m_Name: MiniGame_0305_MathGame
   m_EditorClassIdentifier: 
-  _miniGameID: MiniGame_0307
+  _miniGameID: MiniGame_0305
   _miniGameName: "\uC0AC\uCE59\uC5F0\uC0B0"
   _controlGuide: "\uC22B\uC790 \uD0A4 0~9"
   _rulesDescription: "\uC22B\uC790 \uD0A4 0~9\uB85C \uC815\uB2F5\uC744 \uC785\uB825\uD558\uC138\uC694.
-    \uD2C0\uB9B0 \uC22B\uC790\uB97C \uB204\uB974\uAC70\uB098 \uC22B\uC790 \uD0A4\uB97C \uC5EC\uB7EC \uAC1C \uB204\uB974\uBA74 \uBC14\uB85C \uC2E4\uD328\uD569\uB2C8\uB2E4."
+    \uD2C0\uB9B0 \uC22B\uC790\uB97C \uB204\uB974\uAC70\uB098 \uC22B\uC790 \uD0A4\uB97C
+    \uC5EC\uB7EC \uAC1C \uB204\uB974\uBA74 \uBC14\uB85C \uC2E4\uD328\uD569\uB2C8\uB2E4."
   _prefab: {fileID: 3480992268948978909, guid: d155244643a11644b8aafdf6d4ee9eda, type: 3}
