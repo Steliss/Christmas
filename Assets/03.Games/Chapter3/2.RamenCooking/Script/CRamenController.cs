@@ -11,7 +11,6 @@ public class CRamenController : CMiniGame
     [SerializeField] private GameObject _stepGuide;
     [SerializeField] private SpriteRenderer _preview;
     [SerializeField] private Sprite[] _stepIcons;
-    [SerializeField] private GameObject[] _hearts;
 
     [SerializeField] private SpriteRenderer _pot;
     [SerializeField] private Sprite _emptyPot;
@@ -45,7 +44,6 @@ public class CRamenController : CMiniGame
     private EKeyAction _pressedKey;
     private int _pressCount;
     private bool _overlappingKeys;
-    private int _mistakes;
     #endregion
 
     #region 프로퍼티
@@ -82,7 +80,7 @@ public class CRamenController : CMiniGame
         }
 
         if (_targetValue != _cookingSteps.Length || _stepIcons == null ||
-            _stepIcons.Length != _cookingSteps.Length || _hearts == null || _hearts.Length != 3)
+            _stepIcons.Length != _cookingSteps.Length)
         {
             return false;
         }
@@ -93,14 +91,6 @@ public class CRamenController : CMiniGame
                 return false;
             }
         }
-        for (int i = 0; i < _hearts.Length; i++)
-        {
-            if (_hearts[i] == null)
-            {
-                return false;
-            }
-        }
-
         return true;
     }
 
@@ -120,11 +110,9 @@ public class CRamenController : CMiniGame
 
         _condition = EGameCondition.Ready;
         _currentValue = 0f;
-        _mistakes = 0;
         ClearPendingInput();
         _stepGuide.SetActive(true);
         UpdateCookingVisuals();
-        UpdateHearts();
         GenerateQuestion();
         UpdateQuestionText();
         PlayingGame();
@@ -260,12 +248,7 @@ public class CRamenController : CMiniGame
 
         if (!correct)
         {
-            _mistakes++;
-            UpdateHearts();
-            if (_mistakes >= _hearts.Length)
-            {
-                LossGame();
-            }
+            LossGame();
             return;
         }
 
@@ -332,13 +315,5 @@ public class CRamenController : CMiniGame
         _egg.SetActive(completed == 8);
         _steam.SetActive(completed >= 4 && completed < 9);
         _progress.text = completed + " / " + (int)_targetValue;
-    }
-
-    private void UpdateHearts()
-    {
-        for (int i = 0; i < _hearts.Length; i++)
-        {
-            _hearts[i].SetActive(i < _hearts.Length - _mistakes);
-        }
     }
 }
