@@ -82,6 +82,9 @@ public class CGameFlowManager : MonoBehaviour
     {
         if (_isPlaying == false || _currentData == null) return;
 
+        if (_currentGame is CCountGame) return;
+
+
         if(_currentGame.GameTime > 0f)
         {
             _remainingTime -= Time.deltaTime;
@@ -167,12 +170,23 @@ public class CGameFlowManager : MonoBehaviour
         }
 
         
-        _remainingTime = _currentGame.GameTime;
         _isGameOver = false;
         _isPlaying = true;
 
-        OnTimerUpdated?.Invoke(_remainingTime);
-        
+
+
+        if (_currentGame is CCountGame)
+        {
+            _remainingTime = 0f;
+        }
+
+        else
+        {
+            _remainingTime = _currentGame.GameTime;
+
+            OnTimerUpdated?.Invoke(_remainingTime);
+        }
+
         // 미니게임 시작
         Subscribe(_currentGame);
         OnMiniGameStarted?.Invoke(_currentData);
