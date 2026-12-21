@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e538accc8d02de438d717b6403ec96a, type: 3}
+  m_Name: MiniGame_0306_Drinking
+  m_EditorClassIdentifier: 
+  _miniGameID: MiniGame_0306
+  _miniGameName: "\uC220 \uB530\uB974\uAE30"
+  _controlGuide: Q, W, E, A, S, D
+  _rulesDescription: "\uBCF4\uC2A4\uC758 \uC8FC\uBB38\uC744 \uAE30\uC5B5\uD574 \uC8FC\uB958\uB97C \uC21C\uC11C\uB300\uB85C \uC81C\uACF5\uD558\uC138\uC694.
+    \uB450 \uB77C\uC6B4\uB4DC\uB97C \uC644\uB8CC\uD558\uBA74 \uC131\uACF5\uD569\uB2C8\uB2E4. \uC21C\uC11C\uB098 \uD0A4\uAC00 \uD2C0\uB9AC\uBA74 \uC989\uC2DC \uC2E4\uD328\uD569\uB2C8\uB2E4."
+  _prefab: {fileID: 637150918451865199, guid: c38444de6c89b514fbcada1e910b7af3, type: 3}
