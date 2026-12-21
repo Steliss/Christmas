@@ -16,6 +16,5 @@ MonoBehaviour:
   _miniGameName: "\uCCAD\uAE30\uBC31\uAE30"
   _controlGuide: "A: \uCCAD\uAE30, D: \uBC31\uAE30"
   _rulesDescription: "\uC9C0\uC2DC\uBB38\uC5D0 \uB9DE\uAC8C \uAE43\uBC1C\uC744 \uC62C\uB9AC\uAC70\uB098
-    \uB0B4\uB9AC\uC138\uC694. \uD2C0\uB9B0 \uAE43\uBC1C\uC744 \uC6C0\uC9C1\uC774\uBA74
-    \uC2E4\uD328\uD569\uB2C8\uB2E4."
+    \uB0B4\uB9AC\uAE30"
   _prefab: {fileID: 129057420189109311, guid: b5584c70d9c5c264b89e1b0a753ffe65, type: 3}

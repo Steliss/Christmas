@@ -15,6 +15,6 @@ MonoBehaviour:
   _miniGameID: MiniGame_0306
   _miniGameName: "\uC220 \uB530\uB974\uAE30"
   _controlGuide: Q, W, E, A, S, D
-  _rulesDescription: "\uBCF4\uC2A4\uC758 \uC8FC\uBB38\uC744 \uAE30\uC5B5\uD574 \uC8FC\uB958\uB97C \uC21C\uC11C\uB300\uB85C \uC81C\uACF5\uD558\uC138\uC694.
-    \uB450 \uB77C\uC6B4\uB4DC\uB97C \uC644\uB8CC\uD558\uBA74 \uC131\uACF5\uD569\uB2C8\uB2E4. \uC21C\uC11C\uB098 \uD0A4\uAC00 \uD2C0\uB9AC\uBA74 \uC989\uC2DC \uC2E4\uD328\uD569\uB2C8\uB2E4."
+  _rulesDescription: "\uC8FC\uBB38\uC744 \uAE30\uC5B5\uD574 \uC8FC\uB958\uB97C \uC21C\uC11C\uB300\uB85C
+    \uC785\uB825"
   _prefab: {fileID: 637150918451865199, guid: c38444de6c89b514fbcada1e910b7af3, type: 3}
