@@ -21,9 +21,21 @@ public class CMouseMazeMap : MonoBehaviour
 
     private void Awake()
     {
-        if (!_camera || !_wallTilemap || !_wallTile || !_goal || !_wallTilemap.TryGetComponent(out _wallCol))
+        if (_camera == null)
         {
-            Debug.LogError("", this);
+            _camera = Camera.main;
+        }
+
+        if (_camera == null)
+        {
+            Debug.LogError("카메라 확인.", this);
+            enabled = false;
+            return;
+        }
+
+        if (!_wallTilemap || !_wallTile || !_goal || !_wallTilemap.TryGetComponent(out _wallCol))
+        {
+            Debug.LogError("인스팩터 확인", this);
             enabled = false;
         }
     }

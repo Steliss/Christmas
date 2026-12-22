@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 [RequireComponent(typeof(CircleCollider2D))]
-public class CSmellNose : MonoBehaviour
+public class CSmokeNose : MonoBehaviour
 {
     public event Action Smelled;
 

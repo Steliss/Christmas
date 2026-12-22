@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CPetController : CMiniGame
 {
@@ -12,6 +13,10 @@ public class CPetController : CMiniGame
     [SerializeField] private Sprite _winSprite;
     [SerializeField] private Sprite _lossSprite;
 
+    [Header("쓰다듬기 진행도")]
+    [SerializeField] private Image _progressFill;
+
+    private const float _lossGauge = -10f;
     private float _elapsedTime;
 
 
@@ -41,10 +46,7 @@ public class CPetController : CMiniGame
 
         _elapsedTime += Time.deltaTime;
 
-        // Test
-        Debug.Log($"{_currentValue}");
-
-        if (_elapsedTime >= _gameTime || _currentValue < -10f)
+        if (_elapsedTime >= _gameTime || _currentValue < _lossGauge)
         {
             LossGame();
         }
@@ -56,6 +58,7 @@ public class CPetController : CMiniGame
         _condition = EGameCondition.Ready;
 
         _currentValue = 0f;
+        UpdateProgress();
         _elapsedTime = 0f;
 
         _petDrag.SetCanPet(false);
@@ -118,11 +121,17 @@ public class CPetController : CMiniGame
         }
 
         _currentValue = Mathf.Min(_currentValue + distance * _pettingMultiplier, _targetValue);
+        UpdateProgress();
 
         if (_currentValue >= _targetValue)
         {
             WinGame();
         }
+    }
+
+    private void UpdateProgress()
+    {
+        _progressFill.fillAmount = Mathf.InverseLerp(_lossGauge, _targetValue, _currentValue);
     }
 
     private void ChangeSprite(Sprite sprite)
