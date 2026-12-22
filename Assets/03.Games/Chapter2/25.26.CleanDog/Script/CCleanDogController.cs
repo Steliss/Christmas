@@ -1,16 +1,26 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CCleanDogController : CMiniGame
 {
     [Header("작업 대상")]
     [SerializeField] private CCleanSurface _surface;
     [SerializeField] private CCleanDogTool _tool;
+    [SerializeField] private Image _progressFill;
 
+    private void SetProgress(float value)
+    {
+        _currentValue = value;
+        if (_progressFill != null)
+        {
+            _progressFill.fillAmount = Mathf.InverseLerp(0f, _targetValue, _currentValue);
+        }
+    }
 
     public override void StartGame()
     {
         _condition = EGameCondition.Ready;
-        _currentValue = 0f;
+        SetProgress(0f);
 
         if (_surface == null || _tool == null)
         {
@@ -51,7 +61,7 @@ public class CCleanDogController : CMiniGame
             return;
         }
 
-        _currentValue = _surface.Progress;
+        SetProgress(_surface.Progress);
 
         if (_currentValue >= _targetValue)
         {
@@ -76,7 +86,7 @@ public class CCleanDogController : CMiniGame
         _tool.SetCanDrag(false);
 
         _surface.Complete();
-        _currentValue = _surface.Progress;
+        SetProgress(_surface.Progress);
 
         NotifyGameEnd(true);
     }
@@ -93,7 +103,7 @@ public class CCleanDogController : CMiniGame
 
         if (_surface != null && _surface.IsInitialized)
         {
-            _currentValue = _surface.Progress;
+            SetProgress(_surface.Progress);
         }
 
         NotifyGameEnd(false);

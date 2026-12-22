@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e538accc8d02de438d717b6403ec96a, type: 3}
-  m_Name: MiniGame 2
+  m_Name: MiniGame0206
   m_EditorClassIdentifier: 
-  _miniGameID: MiniGame0203
-  _miniGameName: PetDog
+  _miniGameID: MiniGame0206
+  _miniGameName: DryDog
   _controlGuide: 
   _rulesDescription: 
-  _prefab: {fileID: 1483995431488446968, guid: 2ac7229021fbe344385af1b7ed1c8b56, type: 3}
+  _prefab: {fileID: 1333775423361458551, guid: 76932663ce9bdc34590155da0b94e2ec, type: 3}

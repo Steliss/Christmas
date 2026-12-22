@@ -1,16 +1,17 @@
-using Unity.VisualScripting;
+using TMPro;
 using UnityEngine;
 
-public class CSmellController : CMiniGame
+public class CSmokeController : CMiniGame
 {
     [SerializeField] private CSmokeSpawner _smokeSpawner;
-    [SerializeField] private CSmellNose _nose;
+    [SerializeField] private CSmokeNose _nose;
+    [SerializeField] private TextMeshProUGUI _text;
 
     private void OnEnable()
     {
         if (_nose == null || _smokeSpawner == null)
         {
-            Debug.LogWarning("CSmellController == null");
+            Debug.LogWarning("CSmokeController == null");
             return;
         }
 
@@ -33,6 +34,7 @@ public class CSmellController : CMiniGame
     {
         _condition = EGameCondition.Ready;
         _currentValue = 0f;
+        UpdateCount();
 
         _smokeSpawner.StartSpawning();
         PlayingGame();
@@ -72,7 +74,7 @@ public class CSmellController : CMiniGame
         }
 
         _currentValue += 1f;
-        Debug.Log($"Log Test : {_currentValue}");
+        UpdateCount();
 
         if (_currentValue >= _targetValue)
         {
@@ -80,5 +82,8 @@ public class CSmellController : CMiniGame
         }
     }
 
-
+    private void UpdateCount()
+    {
+        _text.text = $"냄새 농도 {_currentValue} : 맡아야할 냄새 {_targetValue}";
+    }
 }
