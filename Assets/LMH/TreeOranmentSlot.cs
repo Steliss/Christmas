@@ -26,6 +26,9 @@ public sealed class TreeOrnamentSlot : MonoBehaviour, IPointerClickHandler
     DataManager owner;
     bool testing;
 
+    public bool IsPlaced => data != null &&
+        data.GetDecorationState(decorationID) == EDecorationState.Equipped;
+
     void Start()
     {
         if (firstSlot && firstSlot != this) return;
