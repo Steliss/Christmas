@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class CPizzaController : CMiniGame
@@ -6,6 +7,7 @@ public class CPizzaController : CMiniGame
     [SerializeField] private CPizzaCut _cut;
     [SerializeField] private CPizzaPiece _piece;
     [SerializeField, Min(0f)] private float _pieceGap = 0.15f;
+    [SerializeField] private TextMeshProUGUI _text;
 
     [Header("면적 판정")]
     [SerializeField, Range(0f, 1f)] private float _allowedDifference = 0.1f;
@@ -64,6 +66,7 @@ public class CPizzaController : CMiniGame
             return;
         }
 
+        _text.text = $"자르기 목표값 : {_targetValue}";
         _condition = EGameCondition.Playing;
         _cut.SetCanCut(true);
     }
@@ -76,6 +79,7 @@ public class CPizzaController : CMiniGame
         }
 
         _condition = EGameCondition.Win;
+        _text.text = "";
 
         GameEnd();
         NotifyGameEnd(true);
@@ -89,6 +93,7 @@ public class CPizzaController : CMiniGame
         }
 
         _condition = EGameCondition.Loss;
+        _text.text = "";
 
         GameEnd();
         NotifyGameEnd(false);

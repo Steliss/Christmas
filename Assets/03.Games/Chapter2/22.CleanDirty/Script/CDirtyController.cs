@@ -1,8 +1,11 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class CDirtyController : CMiniGame
 {
+    [SerializeField] private TextMeshProUGUI _text;
+
     [Header("물건 목록")]
     [SerializeField]
     private List<CCleaningObjectSO> _objectDatas = new();
@@ -93,6 +96,8 @@ public class CDirtyController : CMiniGame
         _isPrepared = true;
         _condition = EGameCondition.Ready;
 
+        _text.text = $"현재 닦은 수 {_currentValue} : 목표 개수 {_targetValue}";
+
         PlayingGame();
     }
 
@@ -166,6 +171,8 @@ public class CDirtyController : CMiniGame
             WinGame();
             return;
         }
+
+        _text.text = $"현재 닦은 수 {_currentValue} : 목표 개수 {_targetValue}";
 
         PrepareNextObject();
         _tool.SetCanClean(true);
