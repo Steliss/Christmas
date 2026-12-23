@@ -122,6 +122,57 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &189254613
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 189254614}
+  - component: {fileID: 189254615}
+  m_Layer: 0
+  m_Name: MouseInputManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &189254614
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 189254613}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &189254615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 189254613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75dadca7b14bf9f45b296cba3866eff5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _point: {fileID: 9046430086075173203, guid: d7582f7137312f242b41195ca2c3f1ab, type: 3}
+  _press: {fileID: 2398616577654884895, guid: d7582f7137312f242b41195ca2c3f1ab, type: 3}
+  _dragThreshold: 8
+  _mainCam: {fileID: 1696764818}
+  _targetLayer:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &621938890
 GameObject:
   m_ObjectHideFlags: 0
@@ -337,63 +388,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1345548684}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &2021623445
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 720001, guid: 22cb5cd5a5a688b43a4a84f81cce8a0f, type: 3}
-      propertyPath: m_Name
-      value: PuzzleGame72
-      objectReference: {fileID: 0}
-    - target: {fileID: 720002, guid: 22cb5cd5a5a688b43a4a84f81cce8a0f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 720002, guid: 22cb5cd5a5a688b43a4a84f81cce8a0f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 720002, guid: 22cb5cd5a5a688b43a4a84f81cce8a0f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 720002, guid: 22cb5cd5a5a688b43a4a84f81cce8a0f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 720002, guid: 22cb5cd5a5a688b43a4a84f81cce8a0f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 720002, guid: 22cb5cd5a5a688b43a4a84f81cce8a0f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 720002, guid: 22cb5cd5a5a688b43a4a84f81cce8a0f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 720002, guid: 22cb5cd5a5a688b43a4a84f81cce8a0f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 720002, guid: 22cb5cd5a5a688b43a4a84f81cce8a0f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 720002, guid: 22cb5cd5a5a688b43a4a84f81cce8a0f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 22cb5cd5a5a688b43a4a84f81cce8a0f, type: 3}
 --- !u!1 &2051131894
 GameObject:
   m_ObjectHideFlags: 0
@@ -439,57 +433,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1345548684}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &189254613
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 189254614}
-  - component: {fileID: 189254615}
-  m_Layer: 0
-  m_Name: MouseInputManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &189254614
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 189254613}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &189254615
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 189254613}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 75dadca7b14bf9f45b296cba3866eff5, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  _point: {fileID: 9046430086075173203, guid: d7582f7137312f242b41195ca2c3f1ab, type: 3}
-  _press: {fileID: 2398616577654884895, guid: d7582f7137312f242b41195ca2c3f1ab, type: 3}
-  _dragThreshold: 8
-  _mainCam: {fileID: 1696764818}
-  _targetLayer:
-    serializedVersion: 2
-    m_Bits: 4294967295
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -497,5 +440,4 @@ SceneRoots:
   - {fileID: 1696764819}
   - {fileID: 621938892}
   - {fileID: 1345548684}
-  - {fileID: 2021623445}
   - {fileID: 189254614}
