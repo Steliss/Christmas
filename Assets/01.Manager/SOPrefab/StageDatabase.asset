@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: StageDatabase
   m_EditorClassIdentifier: 
   _stages:
-  - {fileID: 11400000, guid: 96e70d4f59b2e8948b22e877397fc017, type: 2}
+  - {fileID: 11400000, guid: b4cdcf70a888be64fab237d444e6fcc0, type: 2}
+  - {fileID: 11400000, guid: 40d45f8fea0d9f143a73ee5a3f05b7d0, type: 2}
   - {fileID: 11400000, guid: 92be17b721f75b24f897197a6337ab83, type: 2}
+  - {fileID: 11400000, guid: 349426bf6da9c3e43b33889c6f422c2c, type: 2}
+  - {fileID: 11400000, guid: 4b9d3126ab6e4114dad97dcba252f2ef, type: 2}
+  - {fileID: 11400000, guid: b65979bf09f4a554e8827ed02eeda557, type: 2}
+  - {fileID: 11400000, guid: 643082dbcf4c31745b9b047fe5ae284a, type: 2}

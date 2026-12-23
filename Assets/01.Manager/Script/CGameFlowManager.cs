@@ -14,6 +14,7 @@ public class CGameFlowManager : MonoBehaviour
     [SerializeField] private CMiniGamePool _mgPool;
 
     [Header("Setting")]
+    [SerializeField, Min(0), Tooltip("0이면 StageDatabase의 첫 번째 장부터 시작합니다.")] private int _startStageID;
     [SerializeField] private int _lifeCount = 3;
     [SerializeField] private Transform _minigamePos;
 
@@ -75,7 +76,16 @@ public class CGameFlowManager : MonoBehaviour
         _currentLives = _lifeCount;
         OnLifeChanged?.Invoke(_currentLives, _lifeCount);
 
-        StartStage(1);
+        StageSO startStage = _startStageID > 0
+            ? _stageDB.GetStage(_startStageID)
+            : _stageDB.GetFirstStage();
+        if (startStage == null)
+        {
+            Debug.LogError("[CGameFlowManager] 시작할 StageSO가 존재하지 않습니다.");
+            return;
+        }
+
+        StartStage(startStage.StageID);
     }
 
 
@@ -233,7 +243,7 @@ public class CGameFlowManager : MonoBehaviour
             _currentLives = _lifeCount;
             OnLifeChanged?.Invoke(_currentLives,_lifeCount);
 
-            StartStage(1);
+            StartStage(_currentStage.StageID);
             return;
         }
 
