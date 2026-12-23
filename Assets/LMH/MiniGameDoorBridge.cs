@@ -26,6 +26,19 @@ public sealed class MiniGameDoorBridge : MonoBehaviour
     int total, wins, lives = -1;
     bool defer;
     long lastFrame;
+    [SerializeField] AudioClip chapterJingle;
+    [SerializeField, Range(1, 10)] int previewChapter = 1;
+    int chapter;
+    WinterFinale finale;
+    bool finalRound, previewing;
+    [ContextMenu("Preview Chapter Clear (Play Mode)")]
+    void PreviewClear()
+    {
+        if (!Application.isPlaying || !subscribed || active || !doorPlayer.isActiveAndEnabled) return;
+        previewing = true;
+        Result(null, true);
+        if (!active) previewing = false;
+    }
 
     void OnEnable()
     {
@@ -65,7 +78,8 @@ public sealed class MiniGameDoorBridge : MonoBehaviour
 
     void Stage(StageSO stage)
     {
-        wins = 0;
+        if (finale) finale.ReleaseStoryCover();
+        chapter = stage.StageID; WinterFinale.ResetFlag(); wins = 0;
         total = stage.GetMiniGameCount();
     }
 
@@ -73,11 +87,13 @@ public sealed class MiniGameDoorBridge : MonoBehaviour
 
     void Result(MiniGameSO game, bool success)
     {
-        if (success) wins++;
+        if (finale) finale.ReleaseStoryCover();
+        if (success && !previewing) wins++;
         if (active || !group || !doorPlayer || !doorPlayer.isActiveAndEnabled || !image)
             return;
 
         defer = success ? total > 0 && wins >= total : lives == 1;
+        finalRound = previewing || (success && defer && chapter >= 1 && chapter <= 10);
         active = true;
         sent = ended = failed = false;
         lastFrame = -1;
@@ -99,11 +115,17 @@ public sealed class MiniGameDoorBridge : MonoBehaviour
         doorPlayer.Stop();
         doorPlayer.clip = success ? winClip : lossClip;
         doorPlayer.Play();
+        if (finalRound)
+        {
+            if (!finale) finale = gameObject.AddComponent<WinterFinale>();
+            finale.Begin(doorPlayer, previewing ? previewChapter : chapter, chapterJingle, previewing);
+        }
     }
 
     void Frame(VideoPlayer source, long frame)
     {
         if (!active || failed) return;
+
         lastFrame = frame;
         if (image) image.enabled = true;
     }
@@ -112,15 +134,38 @@ public sealed class MiniGameDoorBridge : MonoBehaviour
     void Error(VideoPlayer source, string reason)
     {
         if (!active) return;
+        Debug.LogWarning("미닫이문 재생 오류: " + reason, this);
         failed = true;
     }
 
     void LateUpdate()
     {
         if (!active) return;
+        if (finalRound && finale && doorPlayer && image && !failed)
+        {
+            float elapsed = Time.realtimeSinceStartup - started;
+            if (lastFrame < 0 && elapsed < 1.5f) return;
+            if (lastFrame < 0) image.enabled = true;
+            finale.Tick(elapsed);
+            if (elapsed >= 5f)
+            {
+                bool test = previewing;
+                if (!test && chapterJingle && AudioManager.Instance) AudioManager.Instance.StopBgm();
+                Restore();
+                if (!test)
+                {
+                    finale.Finish(chapter, chapterJingle && AudioManager.Instance);
+                    finale.HoldForStory();
+                    Advance();
+                    if (!sent && finale) finale.ReleaseStoryCover();
+                }
+            }
+            return;
+        }
         if (failed || !doorPlayer || !doorPlayer.isActiveAndEnabled || !image ||
             !nextButton || !resultPanel || Time.realtimeSinceStartup - started > 8f)
         {
+            Debug.LogWarning("문 전환을 중단하고 기존 게임 진행 상태로 복귀합니다.", this);
             Restore();
             return;
         }
@@ -147,6 +192,8 @@ public sealed class MiniGameDoorBridge : MonoBehaviour
     void Restore()
     {
         if (!active) return;
+        if (finalRound && finale) finale.Finish(chapter, false);
+        finalRound = previewing = false;
         active = false;
         Time.timeScale = oldSpeed;
         if (image) image.enabled = false;
@@ -163,6 +210,7 @@ public sealed class MiniGameDoorBridge : MonoBehaviour
 
     void OnDisable()
     {
+        if (finale) finale.ReleaseStoryCover();
         if (!subscribed) return;
         subscribed = false;
         if (flow)

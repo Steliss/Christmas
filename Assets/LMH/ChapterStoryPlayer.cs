@@ -140,7 +140,7 @@ public class ChapterStoryPlayer : MonoBehaviour, IPointerClickHandler
             }
 
             int previewCount = Mathf.FloorToInt(timer / skipInterval * 3f) + 1;
-            int visibleCount = Mathf.Max(dialogueText.maxVisibleCharacters,Mathf.Min(totalCharacters, previewCount));
+            int visibleCount = Mathf.Max(dialogueText.maxVisibleCharacters, Mathf.Min(totalCharacters, previewCount));
 
             revealedCharacters = visibleCount;
             dialogueText.maxVisibleCharacters = visibleCount;
@@ -198,7 +198,17 @@ public class ChapterStoryPlayer : MonoBehaviour, IPointerClickHandler
                 SetMode(PlaybackMode.Manual);
                 return;
             }
-            if (earned && selected != null) ChapterStoryLink.Finish(chapterID, selected.decorationID);
+            if (earned && selected != null)
+            {
+                string id = selected.decorationID?.Trim();
+                if (chapterID >= 1 && chapterID <= 10)
+                {
+                    string expected = chapterID == 1 ? "Ornament_01_paw" : $"Ornament_{chapterID:00}";
+                    if (string.IsNullOrEmpty(id) || (chapterID == 1 && id == "Ornament_01"))
+                        id = expected;
+                }
+                ChapterStoryLink.Finish(chapterID, id);
+            }
             storyFinished = true;
             SetMode(PlaybackMode.Manual);
             SceneManager.LoadScene(sceneAfterStory);
