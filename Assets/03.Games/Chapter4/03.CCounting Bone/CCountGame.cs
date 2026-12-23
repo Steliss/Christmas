@@ -2,13 +2,11 @@ using Cysharp.Threading.Tasks;
 using System;
 using System.Threading;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using TMPro;
 using Random = UnityEngine.Random;
 using Unity.Burst;
 using UnityEngine.AI;
 using MCPForUnity.External.Tommy;
-using System.Threading.Tasks;
 
 
 
@@ -58,7 +56,7 @@ public class CCountGame : CMiniGame
 
         if (_commandHub == null)
         {
-            Debug.LogWarning("[CSwimming] 씬에서 CInputCommandHub를 찾지 못함");
+            Debug.LogWarning("[CCountGame] 씬에서 CInputCommandHub를 찾지 못함");
             return;
         }
 
@@ -69,23 +67,18 @@ public class CCountGame : CMiniGame
 
     private void OnDisable()
     {
-        if(_commandHub != null)
+        if (_commandHub != null)
         {
-            return;
+            _commandHub.UnregisterDown(EKeyAction.Space, _spacePress);
         }
 
-        _commandHub.UnregisterDown(EKeyAction.Space, _spacePress);
+        _condition = EGameCondition.None;
+        StopRound();
     }
 
-    void Start()
+    private void Start()
     {
-
-    }
-
-
-    void Update()
-    {
-
+        StartGame();
     }
 
     private async UniTask RoundJudgement(CancellationToken cts)
@@ -122,20 +115,12 @@ public class CCountGame : CMiniGame
 
     }
 
-    private async Task<bool> GameJudgement(CancellationToken token)
+    private async UniTask<bool> GameJudgement(CancellationToken token)
     {
         _pressCount = 0;
         _boneCount = Random.Range(3, 9);
+        ShowBones(_boneCount);
 
-        Transform boneImages = _bones.transform;
-
-        for(int i = 0; i < _boneCount; i++)
-        {
-            _bones.transform.position += _bones.transform.right * i;
-
-            boneImages.GetChild(i).gameObject.SetActive(i < _boneCount);
-            
-        }
         float remaining = _roundTime;
         _roundEndTime = Time.time + remaining;
 
@@ -160,27 +145,30 @@ public class CCountGame : CMiniGame
 
     }
 
+    private void ShowBones(int count)
+    {
+        Transform boneImages = _bones.transform;
+        for (int i = 0; i < boneImages.childCount; i++)
+        {
+            boneImages.GetChild(i).gameObject.SetActive(i < count);
+        }
+    }
+
     private void CountPress()
     {
-        if(_condition == EGameCondition.Playing)
+        if (_condition == EGameCondition.Playing && Time.time < _roundEndTime)
         {
             _pressCount++;
         }
-
-
     }
-
 
     public override void StartGame()
     {
-        if(_commandHub == null || !_commandHub.isActiveAndEnabled)
+        if (!isActiveAndEnabled || _condition == EGameCondition.Playing)
         {
-            Debug.LogError("[CCountGame] 인스팩터를 확인해주세요");
-           
             return;
         }
-        
-        
+
         _pressCount = 0;
         _boneCount = 0;
         _victoryCount = 0;
@@ -188,73 +176,27 @@ public class CCountGame : CMiniGame
         _currentValue = 0;
         _condition = EGameCondition.Playing;
 
-        if(_commandHub == null || _bones == null)
+        if (_commandHub == null || !_commandHub.isActiveAndEnabled ||
+            _bones == null || _bones.transform.childCount != 8)
         {
-            Debug.LogWarning("[CCountGame] 입력 허브와 Bones 아래의 뼈 이미지 7개를 확인해주세요.");
-
+            Debug.LogError("[CCountGame] Check the input hub and the eight bone slots.", this);
+            LossGame();
             return;
         }
 
         PlayingGame();
-
     }
 
     public override void PlayingGame()
     {
-        if(_condition != EGameCondition.Playing || _cts != null)
+        if (_condition != EGameCondition.Playing || _cts != null)
         {
-            Debug.Log("[CCountGame] 게임이 플레이 중이 아닙니다.");
             return;
         }
 
         _cts = new CancellationTokenSource();
         RoundJudgement(_cts.Token).Forget();
-
-
-        for(int i = 0; i < _round; i++)
-        {
-            _boneCount = Random.Range(2, 8);
-
-
-            float Timer = 0f;
-
-            while (_roundTime >= Timer)
-            {
-                if (Keyboard.current?.spaceKey.wasPressedThisFrame == true)
-                {
-                    _pressCount++;
-                }
-
-                Timer += Time.deltaTime;
-
-
-
-            }
-
-            Timer = 0f;
-
-            
-            if (_boneCount == _pressCount)
-            {
-
-                return;
-            }
-
-            else
-            {
-                LossGame();
-                return;
-            }
-
-
-
-        }
-
-
-
-
     }
-
 
     public override void WinGame()
     {

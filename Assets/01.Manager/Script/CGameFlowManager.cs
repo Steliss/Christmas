@@ -52,6 +52,7 @@ public class CGameFlowManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        Unsubscribe(_currentGame);
         _resultCts.Cancel();
         _resultCts.Dispose();
 
@@ -80,7 +81,8 @@ public class CGameFlowManager : MonoBehaviour
 
     void Update()
     {
-        if (_isPlaying == false || _currentData == null) return;
+        if (_isPlaying == false || _currentData == null || _currentGame == null) return;
+        if (_currentGame is CCountGame) return;
 
         if(_currentGame.GameTime > 0f)
         {
@@ -167,11 +169,18 @@ public class CGameFlowManager : MonoBehaviour
         }
 
         
-        _remainingTime = _currentGame.GameTime;
         _isGameOver = false;
         _isPlaying = true;
 
-        OnTimerUpdated?.Invoke(_remainingTime);
+        if (_currentGame is CCountGame)
+        {
+            _remainingTime = 0f;
+        }
+        else
+        {
+            _remainingTime = _currentGame.GameTime;
+            OnTimerUpdated?.Invoke(_remainingTime);
+        }
         
         // 미니게임 시작
         Subscribe(_currentGame);
@@ -248,6 +257,11 @@ public class CGameFlowManager : MonoBehaviour
         game.OnGameEnd -= HandleMiniGameEnd;
         game.OnGameEnd += HandleMiniGameEnd;
 
+        if (game is CCountGame countGame)
+        {
+            countGame.OnRoundTimerUpdated -= HandleRoundTimerUpdated;
+            countGame.OnRoundTimerUpdated += HandleRoundTimerUpdated;
+        }
     }
 
     private void Unsubscribe(CMiniGame game)
@@ -255,6 +269,22 @@ public class CGameFlowManager : MonoBehaviour
         if (game == null) return;
 
         game.OnGameEnd -= HandleMiniGameEnd;
+
+        if (game is CCountGame countGame)
+        {
+            countGame.OnRoundTimerUpdated -= HandleRoundTimerUpdated;
+        }
+    }
+
+    private void HandleRoundTimerUpdated(float remaining)
+    {
+        if (!_isPlaying || !(_currentGame is CCountGame))
+        {
+            return;
+        }
+
+        _remainingTime = remaining;
+        OnTimerUpdated?.Invoke(_remainingTime);
     }
 
 
