@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e538accc8d02de438d717b6403ec96a, type: 3}
+  m_Name: MiniGame_0303_FlagGame
+  m_EditorClassIdentifier: 
+  _miniGameID: MiniGame_0303
+  _miniGameName: "\uCCAD\uAE30\uBC31\uAE30"
+  _controlGuide: "A: \uCCAD\uAE30, D: \uBC31\uAE30"
+  _rulesDescription: "\uC9C0\uC2DC\uBB38\uC5D0 \uB9DE\uAC8C \uAE43\uBC1C\uC744 \uC62C\uB9AC\uAC70\uB098
+    \uB0B4\uB9AC\uAE30"
+  _prefab: {fileID: 129057420189109311, guid: b5584c70d9c5c264b89e1b0a753ffe65, type: 3}
