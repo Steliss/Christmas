@@ -76,8 +76,9 @@ public class CGameFlowManager : MonoBehaviour
         _currentLives = _lifeCount;
         OnLifeChanged?.Invoke(_currentLives, _lifeCount);
 
-        StageSO startStage = _startStageID > 0
-            ? _stageDB.GetStage(_startStageID)
+        int stageID = CFreeModeSession.IsActive ? CFreeModeSession.StageID : _startStageID;
+        StageSO startStage = stageID > 0
+            ? _stageDB.GetStage(stageID)
             : _stageDB.GetFirstStage();
         if (startStage == null)
         {
@@ -91,6 +92,9 @@ public class CGameFlowManager : MonoBehaviour
 
     void Update()
     {
+        if (CPauseMenu.IsPaused)
+            return;
+
         if (_isPlaying == false || _currentData == null || _currentGame == null) return;
         if (_currentGame is CCountGame) return;
 
@@ -153,6 +157,8 @@ public class CGameFlowManager : MonoBehaviour
             Debug.Log($"[CGameFlowManager] StageID {_currentStage.StageID}의 모든 미니게임을 완료했습니다.");
             _isPlaying = false;
             OnStageEnded?.Invoke(_currentStage);
+            if (CFreeModeSession.IsActive)
+                CFreeModeSession.OpenMenu();
             return;
         }
 

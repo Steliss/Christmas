@@ -2,6 +2,11 @@ using UnityEngine;
 
 public class TitleMenu : MonoBehaviour
 {
+    public void OpenFreeMode()
+    {
+        CFreeModeSession.OpenMenu();
+    }
+
     public void QuitGame()
     {
 #if UNITY_EDITOR

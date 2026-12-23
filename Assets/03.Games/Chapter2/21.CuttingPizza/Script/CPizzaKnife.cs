@@ -17,6 +17,9 @@ public class CPizzaKnife : MonoBehaviour
 
     private void Update()
     {
+        if (CPauseMenu.IsPaused)
+            return;
+
         if (_cam == null || Mouse.current == null)
         {
             Debug.Log("카메라 혹은 마우스 없음");

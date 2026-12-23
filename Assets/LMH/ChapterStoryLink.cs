@@ -39,7 +39,7 @@ public sealed class ChapterStoryLink : MonoBehaviour
 
     void ClearStage(StageSO stage)
     {
-        if (stage && !loading) StartCoroutine(Go(stage.StageID, false));
+        if (stage && !loading && !CFreeModeSession.IsActive) StartCoroutine(Go(stage.StageID, false));
     }
 
     [ContextMenu("Preview Story (Play Mode Only)")]

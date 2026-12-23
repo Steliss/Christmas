@@ -244,6 +244,9 @@ public class CDrinkingController : CMiniGame
 
     private void Update()
     {
+        if (CPauseMenu.IsPaused)
+            return;
+
         if (_condition != EGameCondition.Playing || _phase == EOrderPhase.Input)
         {
             return;
@@ -308,6 +311,9 @@ public class CDrinkingController : CMiniGame
 
     private void LateUpdate()
     {
+        if (CPauseMenu.IsPaused)
+            return;
+
         if (_condition != EGameCondition.Playing || _phase != EOrderPhase.Input || _pressedIndex == -1)
         {
             return;

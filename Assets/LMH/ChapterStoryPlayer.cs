@@ -100,6 +100,9 @@ public class ChapterStoryPlayer : MonoBehaviour, IPointerClickHandler
 
     private void Update()
     {
+        if (CPauseMenu.IsPaused)
+            return;
+
         var keyboard = Keyboard.current;
 
         if (IsLogOpen)

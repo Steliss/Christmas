@@ -197,6 +197,9 @@ public class CSnackSortController : CMiniGame
 
     private void LateUpdate()
     {
+        if (CPauseMenu.IsPaused)
+            return;
+
         if (_condition != EGameCondition.Playing || _pressedIndex == -1)
         {
             return;
