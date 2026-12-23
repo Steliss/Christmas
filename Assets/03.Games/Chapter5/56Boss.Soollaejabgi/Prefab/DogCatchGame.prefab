@@ -1481,7 +1481,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da293e3811b711d479a7aba3f6193c2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _gameTime: 10
+  _gameTime: 15
   _targetValue: 0
   _player: {fileID: 8039254817181776687}
   _dog: {fileID: 4440536055689804294}
@@ -1645,8 +1645,8 @@ Transform:
   m_GameObject: {fileID: 3571378402176777207}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.00999999, y: 0.59592587, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.07999992, y: 1.2359259, z: 0}
+  m_LocalScale: {x: 1.4879, y: 1.4879, z: 1.4879}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2590757761775101117}
@@ -1677,8 +1677,8 @@ Transform:
   m_GameObject: {fileID: 3704506982429096618}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.28999996, y: -0.2540741, z: 0}
-  m_LocalScale: {x: 0.47731927, y: 0.47731927, z: 0.47731927}
+  m_LocalPosition: {x: -0.37999988, y: 0.3859259, z: 0}
+  m_LocalScale: {x: 0.71020335, y: 0.71020335, z: 0.71020335}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2590757761775101117}
@@ -2154,8 +2154,8 @@ Transform:
   m_GameObject: {fileID: 4440536055689804294}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.02, y: -0.55, z: 0.017760817}
-  m_LocalScale: {x: 0.16835016, y: 0.16835016, z: 0.16835016}
+  m_LocalPosition: {x: -0.07, y: 0.09, z: 0.017760817}
+  m_LocalScale: {x: 0.2504882, y: 0.2504882, z: 0.2504882}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2590757761775101117}
@@ -2248,7 +2248,7 @@ MonoBehaviour:
   _moveSpeed: 1.75
   _wallMask:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 0
   _wallClearance: 0.7592593
   _wallCheckDistance: 0.12
 --- !u!61 &7712275778843358377
@@ -2712,8 +2712,8 @@ Transform:
   m_GameObject: {fileID: 5252024963719680710}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.28999996, y: -0.2540741, z: 0}
-  m_LocalScale: {x: 0.47731927, y: 0.47731927, z: 0.47731927}
+  m_LocalPosition: {x: -0.37999988, y: 0.3859259, z: 0}
+  m_LocalScale: {x: 0.71020335, y: 0.71020335, z: 0.71020335}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2590757761775101117}
@@ -2796,8 +2796,8 @@ Transform:
   m_GameObject: {fileID: 5691343341750711525}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.01999998, y: -0.55, z: 0.9686048}
-  m_LocalScale: {x: 0.8841223, y: 0.8850762, z: 1}
+  m_LocalPosition: {x: -0.06999993, y: 0.089999974, z: 0.9686048}
+  m_LocalScale: {x: 1.3812598, y: 1.3169049, z: 1.4879}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8085349708271948909}
@@ -3690,8 +3690,8 @@ Transform:
   m_GameObject: {fileID: 6694831162232189523}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.95, y: -0.6040741, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -3.0400002, y: 0.035925865, z: 0}
+  m_LocalScale: {x: 1.4879, y: 1.4879, z: 1.4879}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2590757761775101117}
@@ -4116,8 +4116,8 @@ Transform:
   m_GameObject: {fileID: 8039254817181776687}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.94, y: -0.5440741, z: -0.016783167}
-  m_LocalScale: {x: 0.20804, y: 0.20804, z: 0.20804}
+  m_LocalPosition: {x: -3.03, y: 0.09592587, z: -0.016783167}
+  m_LocalScale: {x: 0.30954272, y: 0.30954272, z: 0.30954272}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2590757761775101117}
@@ -4211,7 +4211,7 @@ MonoBehaviour:
   _moveSpeed: 4
   _wallMask:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 0
   _bodySize: 0.7
 --- !u!50 &7062538838157202181
 Rigidbody2D:
@@ -4283,7 +4283,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 2.42, y: 1.99}
+  m_Size: {x: 2.42, y: 2.18}
   m_EdgeRadius: 0
 --- !u!1 &8311700819412743332
 GameObject:

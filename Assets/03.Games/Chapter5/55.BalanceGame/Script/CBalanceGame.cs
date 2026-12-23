@@ -40,7 +40,7 @@ public class CBalanceGame : CMiniGame
     {
         _timer += Time.deltaTime;
 
-        if(_timer > 19f)
+        if(_timer > 14f)
         {
             WinGame();
         }
