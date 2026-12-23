@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e538accc8d02de438d717b6403ec96a, type: 3}
-  m_Name: RandomTug_MiniGame
+  m_Name: MiniGame_0404
   m_EditorClassIdentifier: 
   _miniGameID: MiniGame_0404
   _miniGameName: "\uB79C\uB364 \uC904\uB2E4\uB9AC\uAE30"
