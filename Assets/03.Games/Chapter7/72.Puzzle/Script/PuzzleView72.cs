@@ -76,7 +76,7 @@ internal sealed class PuzzleView72
         _canvas.position = (Vector2)_camera.transform.position;
         _canvas.sizeDelta = size;
         float aspect = (float)_result.texture.width / _result.texture.height;
-        float width = Mathf.Min(size.x * .445f, size.y * .78f * aspect);
+        float width = Mathf.Min(size.x * .41f, size.y * .78f * aspect);
         _cell = new Vector2(width / Columns, width / aspect / Rows);
         _gap = width * .016f;
         _result.rectTransform.sizeDelta = new Vector2(width, width / aspect) * 1.22f;
@@ -92,7 +92,7 @@ internal sealed class PuzzleView72
     Vector2 Position(int index, bool right)
     {
         var step = right ? _cell : _cell + Vector2.one * _gap;
-        float center = _canvas.sizeDelta.x * .25f;
+        float center = _canvas.sizeDelta.x * .23f;
         return new Vector2((right ? center : -center) + (index % Columns - 1) * step.x,
             (.5f - index / Columns) * step.y);
     }
