@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e538accc8d02de438d717b6403ec96a, type: 3}
+  m_Name: DogPlayground_MiniGame
+  m_EditorClassIdentifier: 
+  _miniGameID: MiniGame_0405
+  _miniGameName: "\uAC15\uC544\uC9C0 \uB180\uC774\uD130"
+  _controlGuide: "\uD45C\uC2DC\uB418\uB294 W, A, S, D \uD0A4\uB97C \uB20C\uB7EC\uC8FC\uC138\uC694."
+  _rulesDescription: "10\uCD08 \uC548\uC5D0 \uC815\uB2F5 \uC785\uB825 \uAC8C\uC774\uC9C0\uB97C
+    \uCC44\uC6B0\uC138\uC694."
+  _prefab: {fileID: 3159003086314382377, guid: e04db5caccf76b94b858a4e2d48c58a3, type: 3}
