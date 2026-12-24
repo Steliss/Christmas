@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _miniGameID: MiniGame0501
   _miniGameName: BounceBallGame
-  _controlGuide: 
+  _controlGuide: AD
   _rulesDescription: 
   _prefab: {fileID: 2789945274788301069, guid: 2044f2cc8582a834087bf97091d05bea, type: 3}

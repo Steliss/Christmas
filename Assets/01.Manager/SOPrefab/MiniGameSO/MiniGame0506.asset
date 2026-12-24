@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _miniGameID: MiniGame0506
   _miniGameName: Soollaejabgi
-  _controlGuide: 
+  _controlGuide: WASD
   _rulesDescription: 
   _prefab: {fileID: 3209864578657843309, guid: b10c34501f8ee1b499b4e26ce80f250f, type: 3}
