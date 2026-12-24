@@ -39,6 +39,12 @@ public class ChapterStoryPlayer : MonoBehaviour, IPointerClickHandler
         selected = System.Array.Find(chapters ?? new Chapter[0], c => c != null && c.stageID == chapterID);
         if (selected == null || selected.lines == null || selected.lines.Length == 0)
         {
+            if (earned && chapterID >= 1 && chapterID <= 10)
+            {
+                selected = new Chapter { stageID = chapterID, decorationID = ChapterRoute.Ornament(chapterID) };
+                lines = new[] { new Line { speaker = "안내", text = $"{chapterID}장 클리어! 로비에서 새 장식품을 트리에 달아 주세요." } };
+                return;
+            }
             earned = false;
             lines = new[] { new Line { speaker = "안내", text = chapterID + "장 스토리가 아직 등록되지 않았습니다. 로비로 돌아갑니다." } };
             Debug.LogWarning(lines[0].text, this);
@@ -140,7 +146,7 @@ public class ChapterStoryPlayer : MonoBehaviour, IPointerClickHandler
             }
 
             int previewCount = Mathf.FloorToInt(timer / skipInterval * 3f) + 1;
-            int visibleCount = Mathf.Max(dialogueText.maxVisibleCharacters,Mathf.Min(totalCharacters, previewCount));
+            int visibleCount = Mathf.Max(dialogueText.maxVisibleCharacters, Mathf.Min(totalCharacters, previewCount));
 
             revealedCharacters = visibleCount;
             dialogueText.maxVisibleCharacters = visibleCount;
@@ -198,7 +204,17 @@ public class ChapterStoryPlayer : MonoBehaviour, IPointerClickHandler
                 SetMode(PlaybackMode.Manual);
                 return;
             }
-            if (earned && selected != null) ChapterStoryLink.Finish(chapterID, selected.decorationID);
+            if (earned && selected != null)
+            {
+                string id = selected.decorationID?.Trim();
+                if (chapterID >= 1 && chapterID <= 10)
+                {
+                    string expected = chapterID == 1 ? "Ornament_01_paw" : $"Ornament_{chapterID:00}";
+                    if (string.IsNullOrEmpty(id) || (chapterID == 1 && id == "Ornament_01"))
+                        id = expected;
+                }
+                ChapterStoryLink.Finish(chapterID, id);
+            }
             storyFinished = true;
             SetMode(PlaybackMode.Manual);
             SceneManager.LoadScene(sceneAfterStory);

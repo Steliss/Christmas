@@ -18,6 +18,11 @@ public class StageDatabaseSO : ScriptableObject
         return _stages.Count;
     }
 
+    public StageSO GetFirstStage()
+    {
+        return GetStageCount() > 0 ? _stages[0] : null;
+    }
+
     public StageSO GetStage(int stageID)
     {
         if (_stages == null)

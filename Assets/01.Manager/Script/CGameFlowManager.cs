@@ -14,6 +14,7 @@ public class CGameFlowManager : MonoBehaviour
     [SerializeField] private CMiniGamePool _mgPool;
 
     [Header("Setting")]
+    [SerializeField, Min(0), Tooltip("0이면 StageDatabase의 첫 번째 장부터 시작합니다.")] private int _startStageID;
     [SerializeField] private int _lifeCount = 3;
     [SerializeField] private Transform _minigamePos;
 
@@ -52,6 +53,7 @@ public class CGameFlowManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        Unsubscribe(_currentGame);
         _resultCts.Cancel();
         _resultCts.Dispose();
 
@@ -74,13 +76,23 @@ public class CGameFlowManager : MonoBehaviour
         _currentLives = _lifeCount;
         OnLifeChanged?.Invoke(_currentLives, _lifeCount);
 
-        StartStage(1);
+        StageSO startStage = _startStageID > 0
+            ? _stageDB.GetStage(_startStageID)
+            : _stageDB.GetFirstStage();
+        if (startStage == null)
+        {
+            Debug.LogError("[CGameFlowManager] 시작할 StageSO가 존재하지 않습니다.");
+            return;
+        }
+
+        StartStage(startStage.StageID);
     }
 
 
     void Update()
     {
-        if (_isPlaying == false || _currentData == null) return;
+        if (_isPlaying == false || _currentData == null || _currentGame == null) return;
+        if (_currentGame is CCountGame) return;
 
         if(_currentGame.GameTime > 0f)
         {
@@ -167,11 +179,18 @@ public class CGameFlowManager : MonoBehaviour
         }
 
         
-        _remainingTime = _currentGame.GameTime;
         _isGameOver = false;
         _isPlaying = true;
 
-        OnTimerUpdated?.Invoke(_remainingTime);
+        if (_currentGame is CCountGame)
+        {
+            _remainingTime = 0f;
+        }
+        else
+        {
+            _remainingTime = _currentGame.GameTime;
+            OnTimerUpdated?.Invoke(_remainingTime);
+        }
         
         // 미니게임 시작
         Subscribe(_currentGame);
@@ -224,7 +243,7 @@ public class CGameFlowManager : MonoBehaviour
             _currentLives = _lifeCount;
             OnLifeChanged?.Invoke(_currentLives,_lifeCount);
 
-            StartStage(1);
+            StartStage(_currentStage.StageID);
             return;
         }
 
@@ -248,6 +267,11 @@ public class CGameFlowManager : MonoBehaviour
         game.OnGameEnd -= HandleMiniGameEnd;
         game.OnGameEnd += HandleMiniGameEnd;
 
+        if (game is CCountGame countGame)
+        {
+            countGame.OnRoundTimerUpdated -= HandleRoundTimerUpdated;
+            countGame.OnRoundTimerUpdated += HandleRoundTimerUpdated;
+        }
     }
 
     private void Unsubscribe(CMiniGame game)
@@ -255,6 +279,22 @@ public class CGameFlowManager : MonoBehaviour
         if (game == null) return;
 
         game.OnGameEnd -= HandleMiniGameEnd;
+
+        if (game is CCountGame countGame)
+        {
+            countGame.OnRoundTimerUpdated -= HandleRoundTimerUpdated;
+        }
+    }
+
+    private void HandleRoundTimerUpdated(float remaining)
+    {
+        if (!_isPlaying || !(_currentGame is CCountGame))
+        {
+            return;
+        }
+
+        _remainingTime = remaining;
+        OnTimerUpdated?.Invoke(_remainingTime);
     }
 
 

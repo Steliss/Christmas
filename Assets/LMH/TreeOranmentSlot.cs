@@ -24,10 +24,33 @@ public sealed class TreeOrnamentSlot : MonoBehaviour, IPointerClickHandler
     Sprite paw;
     CSaveData data;
     DataManager owner;
-    bool testing;
+    CSaveData simulated;
+    TreeOrnamentSlot rootSlot;
+#if UNITY_EDITOR
+    static readonly System.Collections.Generic.Dictionary<int, CSaveData> tests =
+        new System.Collections.Generic.Dictionary<int, CSaveData>();
 
-    public bool IsPlaced => data != null &&
-        data.GetDecorationState(decorationID) == EDecorationState.Equipped;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetTests() => tests.Clear();
+
+    static CSaveData GetTestData(int slot)
+    {
+        if (!tests.TryGetValue(slot, out var saved))
+            tests[slot] = saved = new CSaveData();
+        return saved;
+    }
+#endif
+
+    EDecorationState State()
+    {
+        var real = data?.GetDecorationState(decorationID) ?? EDecorationState.NotAcquired;
+        var extra = simulated?.GetDecorationState(decorationID) ?? EDecorationState.NotAcquired;
+        if (real == EDecorationState.Equipped || extra == EDecorationState.Equipped)
+            return EDecorationState.Equipped;
+        return real == EDecorationState.Acquired ? real : extra;
+    }
+
+    public bool IsPlaced => State() == EDecorationState.Equipped;
 
     void Start()
     {
@@ -40,18 +63,20 @@ public sealed class TreeOrnamentSlot : MonoBehaviour, IPointerClickHandler
         }
         group.Sort((a, b) => string.CompareOrdinal(a.decorationID, b.decorationID));
         slots = group.ToArray();
+        owner = FindFirstObjectByType<DataManager>();
+        data = owner && owner.CurrentSaveData != null ? owner.CurrentSaveData : ChapterStoryLink.Session;
 #if UNITY_EDITOR
-        testing = testWithP;
+        if (testWithP)
+            simulated = GetTestData(owner && owner.CurrentSaveData != null ? owner.CurrentSlot : 0);
 #endif
-        owner = testing ? null : FindFirstObjectByType<DataManager>();
-        data = testing ? new CSaveData() :
-            (owner && owner.CurrentSaveData != null ? owner.CurrentSaveData : ChapterStoryLink.Session);
         foreach (var slot in slots) slot.Initialize(this);
+        if (simulated != null && enabled) Refresh();
     }
 
     void Initialize(TreeOrnamentSlot root)
     {
-        testing = root.testing;
+        rootSlot = root;
+        simulated = root.simulated;
         owner = root.owner;
         data = root.data;
         statusText = root.statusText;
@@ -72,7 +97,7 @@ public sealed class TreeOrnamentSlot : MonoBehaviour, IPointerClickHandler
 #if UNITY_EDITOR
     void Update()
     {
-        if (slots == null || !testing || data == null) return;
+        if (slots == null || simulated == null) return;
 #if ENABLE_INPUT_SYSTEM
         if (Keyboard.current == null || !Keyboard.current.pKey.wasPressedThisFrame) return;
 #elif ENABLE_LEGACY_INPUT_MANAGER
@@ -80,9 +105,15 @@ public sealed class TreeOrnamentSlot : MonoBehaviour, IPointerClickHandler
 #else
         return;
 #endif
+        GrantNext();
+    }
+
+    void GrantNext()
+    {
         foreach (var slot in slots)
         {
-            if (!slot || !slot.enabled || !data.AcquireDecoration(slot.decorationID)) continue;
+            if (!slot || !slot.enabled || slot.State() != EDecorationState.NotAcquired ||
+                !simulated.AcquireDecoration(slot.decorationID)) continue;
             slot.Refresh();
             break;
         }
@@ -91,7 +122,7 @@ public sealed class TreeOrnamentSlot : MonoBehaviour, IPointerClickHandler
 
     void Refresh()
     {
-        var state = data?.GetDecorationState(decorationID) ?? EDecorationState.NotAcquired;
+        var state = State();
         bool available = state == EDecorationState.Acquired;
         icon.sprite = available ? emptySlot : paw;
         icon.preserveAspect = true;
@@ -100,15 +131,30 @@ public sealed class TreeOrnamentSlot : MonoBehaviour, IPointerClickHandler
         if (!statusText) return;
         int collected = data?.GetAcquiredDecorationCount() ?? 0;
         int placed = data?.GetEquippedDecorationCount() ?? 0;
+        if (simulated != null)
+        {
+            collected = placed = 0;
+            foreach (var item in rootSlot.slots)
+            {
+                if (!item) continue;
+                var current = item.State();
+                if (current != EDecorationState.NotAcquired) collected++;
+                if (current == EDecorationState.Equipped) placed++;
+            }
+        }
         statusText.text = $"Ornaments\nCollected: {collected}/{totalOrnaments}\nPlaced: {placed}/{totalOrnaments}\nUnplaced: {collected - placed}";
     }
 
     public void OnPointerClick(PointerEventData e)
     {
-        if (e.button != PointerEventData.InputButton.Left || data == null) return;
+        if (e.button != PointerEventData.InputButton.Left || State() != EDecorationState.Acquired) return;
+        if (data == null || data.GetDecorationState(decorationID) != EDecorationState.Acquired)
+        {
+            if (simulated != null && simulated.EquipDecoration(decorationID)) Refresh();
+            return;
+        }
         if (!data.EquipDecoration(decorationID)) return;
         Refresh();
-        if (testing) return;
         if (owner && owner.CurrentSaveData == data && owner.CurrentSlot > 0)
         {
             if (!owner.SaveGame()) Debug.LogError("장식 배치 저장 실패. 이번 플레이에만 반영됐습니다.", this);
