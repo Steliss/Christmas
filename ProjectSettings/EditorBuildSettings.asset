@@ -20,7 +20,4 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/00.Scenes/StoryScene.unity
     guid: 298bc336c2964494b8753e7a762144cc
-  - enabled: 1
-    path: Assets/00.Scenes/FreeModeScene.unity
-    guid: 6f995a1fa1b90774984520e8f5fd7f5e
   m_configObjects: {}

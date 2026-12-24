@@ -57,9 +57,6 @@ public class StoryDialogue : MonoBehaviour, IPointerClickHandler
 
     private void Update()
     {
-        if (CPauseMenu.IsPaused)
-            return;
-
         var keyboard = Keyboard.current;
 
         if (IsLogOpen)

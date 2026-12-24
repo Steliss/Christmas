@@ -93,7 +93,7 @@ public sealed class MiniGameDoorBridge : MonoBehaviour
             return;
 
         defer = success ? total > 0 && wins >= total : lives == 1;
-        finalRound = previewing || (success && defer && chapter >= 1 && chapter <= 10 && !CFreeModeSession.IsActive);
+        finalRound = previewing || (success && defer && chapter >= 1 && chapter <= 10);
         active = true;
         sent = ended = failed = false;
         lastFrame = -1;

@@ -56,10 +56,7 @@ public class MiniGameHUD : MonoBehaviour
 
     public void SetChapter(int number, string title)
     {
-        string heading = number == CFreeModeSession.AllGamesStageID
-            ? "Free Mode"
-            : CFreeModeSession.IsActive ? $"Free Mode · Chapter {number:00}" : $"Chapter {number:00}";
-        chapterText.text = $"<size=26><b>{heading}</b></size>\n<size=40><b>{title}</b></size>";
+        chapterText.text = $"<size=26><b>Chapter {number:00}</b></size>\n<size=40><b>{title}</b></size>";
     }
 
     public void SetLives(int remaining, int maximum)

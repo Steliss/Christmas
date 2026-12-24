@@ -111,9 +111,6 @@ public class CTugWar : CMiniGame
 
     public override void PlayingGame()
     {
-        if (CPauseMenu.IsPaused)
-            return;
-
         ComputerPush();
         PlayerPush();
         _pushDiffer = _playerPushCount - _computerPushCount;

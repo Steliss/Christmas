@@ -134,9 +134,6 @@ public class CMathController : CMiniGame
 
     private void CheckNumberInput()
     {
-        if (CPauseMenu.IsPaused)
-            return;
-
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null)
         {

@@ -70,9 +70,6 @@ public class CArcadeShooterController : CMiniGame
 
     private void Update()
     {
-        if (CPauseMenu.IsPaused)
-            return;
-
         if (_condition != EGameCondition.Playing)
         {
             return;

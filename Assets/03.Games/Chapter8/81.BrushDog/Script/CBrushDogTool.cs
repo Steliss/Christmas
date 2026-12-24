@@ -18,9 +18,6 @@ public class CBrushDogTool : CCleanTool
     // 툴이 마우스를 따라다니게
     private void Update()
     {
-        if (CPauseMenu.IsPaused)
-            return;
-
         Mouse mouse = Mouse.current;
 
         if (mouse == null || _camera == null || !Application.isFocused)
