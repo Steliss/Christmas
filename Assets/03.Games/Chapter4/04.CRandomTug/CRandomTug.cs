@@ -9,7 +9,8 @@ public class CRandomTug : CMiniGame
 {
 
     [Header("줄다리기")]
-    [SerializeField] private Transform _rope;
+    [UnityEngine.Serialization.FormerlySerializedAs("_rope")]
+    [SerializeField] private Transform _pullGroup;
     [SerializeField] private Transform _playerGoal;
     [SerializeField] private Transform _computerGoal;
     [SerializeField] private float _playerPull = 0.06f;
@@ -125,7 +126,7 @@ public class CRandomTug : CMiniGame
 
     public override void StartGame()
     {
-        if(_rope == null || _playerGoal == null || _computerGoal == null)
+        if(_pullGroup == null || _playerGoal == null || _computerGoal == null)
         {
             Debug.LogWarning("[CRandomTug]의 인스팩터가 비어 있습니다.");
 
@@ -218,7 +219,7 @@ public class CRandomTug : CMiniGame
 
     private void RopePosition()
     {
-        _rope.position = Vector3.Lerp
+        _pullGroup.position = Vector3.Lerp
             (
                 _computerGoal.position,
                 _playerGoal.position,
