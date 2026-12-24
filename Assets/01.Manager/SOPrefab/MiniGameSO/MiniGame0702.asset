@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _miniGameID: MiniGame0702
   _miniGameName: PuzzleGame
-  _controlGuide: 
+  _controlGuide: Drag
   _rulesDescription: 
   _prefab: {fileID: 720001, guid: 22cb5cd5a5a688b43a4a84f81cce8a0f, type: 3}

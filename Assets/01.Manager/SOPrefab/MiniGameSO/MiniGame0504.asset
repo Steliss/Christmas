@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _miniGameID: MiniGame0504
   _miniGameName: CleaningRug
-  _controlGuide: 
+  _controlGuide: WASD
   _rulesDescription: 
   _prefab: {fileID: 5940855428457814413, guid: a587ee7e9df6364498a0b5b8a80b1a7b, type: 3}

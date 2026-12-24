@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _miniGameID: MiniGame0503
   _miniGameName: BrainFullOperation
-  _controlGuide: 
+  _controlGuide: AD
   _rulesDescription: 
   _prefab: {fileID: 1499607428578143657, guid: 22b5086a6b2708443ba278db361802b2, type: 3}
