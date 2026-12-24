@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caee1352aee74f747ae8165f9fe7bf75, type: 3}
+  m_Name: LobbyChapterDB
+  m_EditorClassIdentifier: 
+  _stages:
+  - {fileID: 11400000, guid: 82be2e226c3f5556a1f4b9fa4446af8e, type: 2}
+  - {fileID: 11400000, guid: dc0484178d5f5e20a38f10d9545c02ca, type: 2}
+  - {fileID: 11400000, guid: 1dc0fb964ebc50e7999d10bba020fc30, type: 2}
+  - {fileID: 11400000, guid: 896048503d2159fb83f17bdf3b46c9d5, type: 2}
+  - {fileID: 11400000, guid: 9c7fe896cb1e57f396d559a45ab88111, type: 2}
+  - {fileID: 11400000, guid: c8138abae0e252f09b400a01e8a5d81e, type: 2}
+  - {fileID: 11400000, guid: ae24597974d6592392b82f7ab82b25c0, type: 2}
+  - {fileID: 11400000, guid: 5a054529f11d5396975e550a9d076310, type: 2}
+  - {fileID: 11400000, guid: 33cb526048ee5efab8d76aa19f0ee5c7, type: 2}
+  - {fileID: 11400000, guid: 98900e880e115733aa12871c999792a0, type: 2}
+  - {fileID: 11400000, guid: 643082dbcf4c31745b9b047fe5ae284a, type: 2}

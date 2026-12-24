@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a40a2734b99e53f478c860219f7c2e83, type: 3}
+  m_Name: LobbyStage_04
+  m_EditorClassIdentifier: 
+  _stageID: 4
+  _stageName: "\ud6c8\ub828"
+  _sceneInfo: GameScene
+  _miniGames:
+  - {fileID: 11400000, guid: 12fc615c50d6e6c42bb9f29f77420077, type: 2}
+  - {fileID: 11400000, guid: 7ff46ee0a1d026a41bf37e5562a20d0a, type: 2}
+  - {fileID: 11400000, guid: 136e83b549dbc1549b1973e52a9071f8, type: 2}
