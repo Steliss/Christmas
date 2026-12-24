@@ -1401,7 +1401,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3776f80eea35f14dba5c837e7f2bdbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _stageDB: {fileID: 11400000, guid: dd30ecd991459c64ba988e71eb13a88c, type: 2}
+  _stageDB: {fileID: 11400000, guid: 6468a3c34f7357debf77c261feb1a06f, type: 2}
   _mgPool: {fileID: 1673570754}
   _startStageID: 0
   _lifeCount: 3

@@ -39,6 +39,12 @@ public class ChapterStoryPlayer : MonoBehaviour, IPointerClickHandler
         selected = System.Array.Find(chapters ?? new Chapter[0], c => c != null && c.stageID == chapterID);
         if (selected == null || selected.lines == null || selected.lines.Length == 0)
         {
+            if (earned && chapterID >= 1 && chapterID <= 10)
+            {
+                selected = new Chapter { stageID = chapterID, decorationID = ChapterRoute.Ornament(chapterID) };
+                lines = new[] { new Line { speaker = "안내", text = $"{chapterID}장 클리어! 로비에서 새 장식품을 트리에 달아 주세요." } };
+                return;
+            }
             earned = false;
             lines = new[] { new Line { speaker = "안내", text = chapterID + "장 스토리가 아직 등록되지 않았습니다. 로비로 돌아갑니다." } };
             Debug.LogWarning(lines[0].text, this);
