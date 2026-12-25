@@ -34,6 +34,9 @@ public class CMouseMazeMouse : MonoBehaviour
 
     private void Update()
     {
+        if (CPauseMenu.IsPaused)
+            return;
+
         if (!_canMove || Mouse.current == null)
         {
             _hasTarget = false;

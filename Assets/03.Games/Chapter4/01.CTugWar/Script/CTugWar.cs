@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,11 +7,22 @@ public class CTugWar : CMiniGame
 {
     [SerializeField] private GameObject _player;
     [SerializeField] private GameObject _Computer;
-    [SerializeField] private Transform _rope;
+    [UnityEngine.Serialization.FormerlySerializedAs("_rope")]
+    [SerializeField] private Transform _pullGroup;
+    [SerializeField, Min(0f)] private float _pullStep = 0.12f;
+    [SerializeField, Min(0f)] private float _maxPullDistance = 0.9f;
+
+    private Vector3 _pullOrigin;
 
     [Header("Game Info")]
     [SerializeField] private float _playTime = 10f;
-    [SerializeField] private int _pushDiffer;
+
+    [Header("Lead Gauge")]
+    [SerializeField] private RectTransform _playerLeadFill;
+    [SerializeField] private RectTransform _computerLeadFill;
+    [SerializeField] private TMP_Text _leadLabel;
+
+    private int PushDifference => _playerPushCount - _computerPushCount;
 
     [Header("AI Push Info")]
     [SerializeField] private float _pushTimer = 0.3f;
@@ -24,6 +36,12 @@ public class CTugWar : CMiniGame
     private Animator _MinAnimator;
     private Animator _KongEAnimator;
 
+
+    private void Awake()
+    {
+        if (_pullGroup != null)
+            _pullOrigin = _pullGroup.localPosition;
+    }
 
     private void OnEnable()
     {
@@ -54,7 +72,7 @@ public class CTugWar : CMiniGame
 
     private void Update()
     {
-        if (_condition == EGameCondition.Playing)
+        if (!CPauseMenu.IsPaused && _condition == EGameCondition.Playing)
         {
             PlayingGame();
         }
@@ -94,7 +112,7 @@ public class CTugWar : CMiniGame
         _pushTimer = 0f;
         _playerPushCount = 0;
         _computerPushCount = 0;
-        _pushDiffer = 0;
+        UpdatePullFeedback();
         _MinAnimator = _player != null ? _player.GetComponent<Animator>() : null;
         _KongEAnimator = _Computer != null ? _Computer.GetComponent<Animator>() : null;
 
@@ -111,9 +129,24 @@ public class CTugWar : CMiniGame
 
     public override void PlayingGame()
     {
+        int previousDifference = PushDifference;
         ComputerPush();
         PlayerPush();
-        _pushDiffer = _playerPushCount - _computerPushCount;
+
+        if (PushDifference != previousDifference)
+            UpdatePullFeedback();
+    }
+
+    private void UpdatePullFeedback()
+    {
+        int difference = PushDifference;
+        if (_pullGroup != null)
+        {
+            float distance = Mathf.Clamp(difference * _pullStep, -_maxPullDistance, _maxPullDistance);
+            _pullGroup.localPosition = _pullOrigin + Vector3.left * distance;
+        }
+
+        TugLeadGauge.SetDifference(difference, _playerLeadFill, _computerLeadFill, _leadLabel);
     }
 
     public override void WinGame()
@@ -137,7 +170,7 @@ public class CTugWar : CMiniGame
             return;
         }
 
-        if (_playerPushCount > _computerPushCount)
+        if (PushDifference > 0)
         {
             WinGame();
         }

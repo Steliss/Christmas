@@ -9,7 +9,8 @@ public class CRandomTug : CMiniGame
 {
 
     [Header("줄다리기")]
-    [SerializeField] private Transform _rope;
+    [UnityEngine.Serialization.FormerlySerializedAs("_rope")]
+    [SerializeField] private Transform _pullGroup;
     [SerializeField] private Transform _playerGoal;
     [SerializeField] private Transform _computerGoal;
     [SerializeField] private float _playerPull = 0.06f;
@@ -17,6 +18,11 @@ public class CRandomTug : CMiniGame
 
     [Header("누를 키")]
     [SerializeField] private TMP_Text _KeyText;
+
+    [Header("Lead Gauge")]
+    [SerializeField] private RectTransform _playerLeadFill;
+    [SerializeField] private RectTransform _computerLeadFill;
+    [SerializeField] private TMP_Text _leadLabel;
 
     private CGameFlowManager _flowManager;
     private CInputCommandHub _commandHub;
@@ -33,6 +39,8 @@ public class CRandomTug : CMiniGame
     private int _playerPullCount;
     private int _computerPullCount;
     private float _computerPullTimer;
+
+    private int PullDifference => _playerPullCount - _computerPullCount;
 
 
     private void Awake()
@@ -103,7 +111,7 @@ public class CRandomTug : CMiniGame
 
     public override void PlayingGame()
     {
-        if(_condition != EGameCondition.Playing)
+        if (CPauseMenu.IsPaused || _condition != EGameCondition.Playing)
         {
             return;
         }
@@ -117,7 +125,7 @@ public class CRandomTug : CMiniGame
         {
             _computerPullTimer = 0f;
             _computerPullCount++;
-            MoveRope();
+            UpdatePullFeedback();
         }
 
         _computerPullTimer += Time.deltaTime;
@@ -125,7 +133,7 @@ public class CRandomTug : CMiniGame
 
     public override void StartGame()
     {
-        if(_rope == null || _playerGoal == null || _computerGoal == null)
+        if(_pullGroup == null || _playerGoal == null || _computerGoal == null)
         {
             Debug.LogWarning("[CRandomTug]의 인스팩터가 비어 있습니다.");
 
@@ -139,13 +147,11 @@ public class CRandomTug : CMiniGame
 
         _condition = EGameCondition.Playing;
 
-        _currentValue = 0.5f;
-        RopePosition();
-
         _playerPullCount = 0;
         _computerPullCount = 0;
         _computerPullTimer = 0f;
         _prevKeyIndex = -1;
+        UpdatePullFeedback();
         ShowKey();
     }
 
@@ -203,22 +209,23 @@ public class CRandomTug : CMiniGame
         if(_condition == EGameCondition.Playing && key == _targetKey)
         {
             _playerPullCount++;
-            MoveRope();
+            UpdatePullFeedback();
         }
 
 
     }
 
-    private void MoveRope()
+    private void UpdatePullFeedback()
     {
-        int pullDifference = _playerPullCount - _computerPullCount;
-        _currentValue = Mathf.Clamp01(0.5f + pullDifference * _playerPull);
+        int difference = PullDifference;
+        _currentValue = Mathf.Clamp01(0.5f + difference * _playerPull);
         RopePosition();
+        TugLeadGauge.SetDifference(difference, _playerLeadFill, _computerLeadFill, _leadLabel);
     }
 
     private void RopePosition()
     {
-        _rope.position = Vector3.Lerp
+        _pullGroup.position = Vector3.Lerp
             (
                 _computerGoal.position,
                 _playerGoal.position,
@@ -254,7 +261,7 @@ public class CRandomTug : CMiniGame
             return;
         }
 
-        if(_playerPullCount > _computerPullCount)
+        if(PullDifference > 0)
         {
             WinGame();
         }

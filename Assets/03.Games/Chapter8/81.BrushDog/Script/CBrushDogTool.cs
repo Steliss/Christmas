@@ -20,7 +20,7 @@ public class CBrushDogTool : CCleanTool
     {
         Mouse mouse = Mouse.current;
 
-        if (mouse == null || _camera == null || !Application.isFocused)
+        if (CPauseMenu.IsPaused || mouse == null || _camera == null || !Application.isFocused)
         {
             return;
         }
