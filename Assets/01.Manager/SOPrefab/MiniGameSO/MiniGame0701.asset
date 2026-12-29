@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _miniGameID: MiniGame0701
   _miniGameName: WaterPour
-  _controlGuide: 
+  _controlGuide: Click
   _rulesDescription: 
   _prefab: {fileID: 4440317144184018052, guid: d4ece29aa64311b4e8e2c8fe7c2e9ada, type: 3}
