@@ -143,7 +143,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af3c25f126bc4389b76080583ddcb84f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxAngle: 50
+  _maxAngle: 30
   _rotationDuration: 0.5
 --- !u!1 &1187723057967241179
 GameObject:
