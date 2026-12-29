@@ -230,8 +230,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 일시정지
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c6984d4050e6704499713c0c88b924bb, type: 3}
-  m_sharedMaterial: {fileID: 8987007976267788835, guid: c6984d4050e6704499713c0c88b924bb, type: 3}
+  m_fontAsset: {fileID: 11400000, guid: c6984d4050e6704499713c0c88b924bb, type: 2}
+  m_sharedMaterial: {fileID: 8987007976267788835, guid: c6984d4050e6704499713c0c88b924bb, type: 2}
   m_fontSharedMaterials: []
   m_fontColor: {r: 0.26, g: 0.13, b: 0.065, a: 1}
   m_fontColor32:
@@ -323,8 +323,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 전체 음량
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c6984d4050e6704499713c0c88b924bb, type: 3}
-  m_sharedMaterial: {fileID: 8987007976267788835, guid: c6984d4050e6704499713c0c88b924bb, type: 3}
+  m_fontAsset: {fileID: 11400000, guid: c6984d4050e6704499713c0c88b924bb, type: 2}
+  m_sharedMaterial: {fileID: 8987007976267788835, guid: c6984d4050e6704499713c0c88b924bb, type: 2}
   m_fontSharedMaterials: []
   m_fontColor: {r: 0.26, g: 0.13, b: 0.065, a: 1}
   m_fontColor32:
@@ -838,8 +838,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 배경음
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c6984d4050e6704499713c0c88b924bb, type: 3}
-  m_sharedMaterial: {fileID: 8987007976267788835, guid: c6984d4050e6704499713c0c88b924bb, type: 3}
+  m_fontAsset: {fileID: 11400000, guid: c6984d4050e6704499713c0c88b924bb, type: 2}
+  m_sharedMaterial: {fileID: 8987007976267788835, guid: c6984d4050e6704499713c0c88b924bb, type: 2}
   m_fontSharedMaterials: []
   m_fontColor: {r: 0.26, g: 0.13, b: 0.065, a: 1}
   m_fontColor32:
@@ -1353,8 +1353,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 효과음
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c6984d4050e6704499713c0c88b924bb, type: 3}
-  m_sharedMaterial: {fileID: 8987007976267788835, guid: c6984d4050e6704499713c0c88b924bb, type: 3}
+  m_fontAsset: {fileID: 11400000, guid: c6984d4050e6704499713c0c88b924bb, type: 2}
+  m_sharedMaterial: {fileID: 8987007976267788835, guid: c6984d4050e6704499713c0c88b924bb, type: 2}
   m_fontSharedMaterials: []
   m_fontColor: {r: 0.26, g: 0.13, b: 0.065, a: 1}
   m_fontColor32:
@@ -1979,8 +1979,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 계속하기
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c6984d4050e6704499713c0c88b924bb, type: 3}
-  m_sharedMaterial: {fileID: 8987007976267788835, guid: c6984d4050e6704499713c0c88b924bb, type: 3}
+  m_fontAsset: {fileID: 11400000, guid: c6984d4050e6704499713c0c88b924bb, type: 2}
+  m_sharedMaterial: {fileID: 8987007976267788835, guid: c6984d4050e6704499713c0c88b924bb, type: 2}
   m_fontSharedMaterials: []
   m_fontColor: {r: 1, g: 0.94, b: 0.78, a: 1}
   m_fontColor32:

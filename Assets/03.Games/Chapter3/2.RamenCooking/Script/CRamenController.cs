@@ -238,7 +238,7 @@ public class CRamenController : CMiniGame
 
     private void LateUpdate()
     {
-        if (_condition != EGameCondition.Playing || _pressCount == 0)
+        if (CPauseMenu.IsPaused || _condition != EGameCondition.Playing || _pressCount == 0)
         {
             return;
         }

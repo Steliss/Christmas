@@ -45,7 +45,7 @@ public class CMathController : CMiniGame
 
     private void Update()
     {
-        if (_condition == EGameCondition.Playing)
+        if (!CPauseMenu.IsPaused && _condition == EGameCondition.Playing)
         {
             CheckNumberInput();
         }

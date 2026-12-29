@@ -102,7 +102,7 @@ public class CSwimming : CMiniGame
 
     public override void PlayingGame()
     {
-        if (_condition != EGameCondition.Playing)
+        if (CPauseMenu.IsPaused || _condition != EGameCondition.Playing)
         {
             return;
         }
