@@ -122,6 +122,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &3051605 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3068327587448696111, guid: 26b6a407d99f472428e7a7be8679f29c, type: 3}
+  m_PrefabInstance: {fileID: 1539136060}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &160274569
 GameObject:
   m_ObjectHideFlags: 0
@@ -285,6 +296,11 @@ MonoBehaviour:
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
   m_ScrollDeltaPerTick: 6
+--- !u!1 &272336998 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7842891709420850794, guid: 26b6a407d99f472428e7a7be8679f29c, type: 3}
+  m_PrefabInstance: {fileID: 1539136060}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &284046769 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 257729349042879693, guid: 26b6a407d99f472428e7a7be8679f29c, type: 3}
@@ -1181,6 +1197,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8066718151007137743, guid: 26b6a407d99f472428e7a7be8679f29c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1364620074}
+    - targetCorrespondingSourceObject: {fileID: 8066718151007137743, guid: 26b6a407d99f472428e7a7be8679f29c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1539136062}
+    - targetCorrespondingSourceObject: {fileID: 8066718151007137743, guid: 26b6a407d99f472428e7a7be8679f29c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1539136066}
     - targetCorrespondingSourceObject: {fileID: 862621287451927249, guid: 26b6a407d99f472428e7a7be8679f29c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2102074050}
@@ -1190,6 +1212,177 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6183008252162753448, guid: 26b6a407d99f472428e7a7be8679f29c, type: 3}
   m_PrefabInstance: {fileID: 1539136060}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1539136062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1364620067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07a6e79688beaa645abb135164c3b997, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flow: {fileID: 1745323310}
+  pauseButton: {fileID: 1897990357}
+  resumeButton: {fileID: 3051605}
+  pausePanel: {fileID: 272336998}
+--- !u!114 &1539136066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1364620067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aecee3b9232c8bb4ea2ebc54a8434fc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flow: {fileID: 0}
+  hud: {fileID: 0}
+  entries:
+  - id: MiniGame0203
+    title: "\uAC15\uC544\uC9C0 \uC4F0\uB2E4\uB4EC\uAE30"
+    guideText: "\uC0C1\uB0E5\uD788 \uC4F0\uB2E4\uB4EC\uC5B4\uB77C!"
+    keyText: "\uB4DC\uB798\uADF8"
+    useCustom: 1
+  - id: MiniGame_0403
+    title: "\uBF08\uB2E4\uADC0 \uAC1C\uC218 \uC138\uAE30"
+    guideText: "\uBF08\uB2E4\uADC0 \uC218\uB9CC\uD07C \uB20C\uB7EC!"
+    keyText: Space
+    useCustom: 1
+  - id: MiniGame0501
+    title: "\uACF5 \uD280\uAE30\uAE30"
+    guideText: "\uAC15\uC544\uC9C0\uC5D0\uAC8C \uACF5\uC744 \uBCF4\uB0B4\uB77C!"
+    keyText: A / D
+    useCustom: 1
+  - id: MiniGame0801
+    title: "\uAC15\uC544\uC9C0 \uBBF8\uC6A9"
+    guideText: "\uD138\uC744 \uBE57\uC5B4 \uC918!"
+    keyText: "\uB4DC\uB798\uADF8"
+    useCustom: 1
+  - id: MiniGame0205
+    title: "\uAC15\uC544\uC9C0 \uC53B\uAE30"
+    guideText: "\uAC15\uC544\uC9C0\uB97C \uC53B\uACA8 \uC918!"
+    keyText: "\uB4DC\uB798\uADF8"
+    useCustom: 1
+  - id: MiniGame0206
+    title: "\uD138 \uB9D0\uB9AC\uAE30"
+    guideText: "\uD138\uC744 \uB9D0\uB824 \uC918!"
+    keyText: "\uB4DC\uB798\uADF8"
+    useCustom: 1
+  - id: MiniGame_0302
+    title: "\uB77C\uBA74 \uC694\uB9AC"
+    guideText: "\uBCF4\uC774\uB294 \uD0A4\uB97C \uB20C\uB7EC!"
+    keyText: WASD
+    useCustom: 1
+  - id: MiniGame0201
+    title: "\uD53C\uC790 \uC790\uB974\uAE30"
+    guideText: "\uD53C\uC790\uB97C \uC798\uB77C!"
+    keyText: "\uB4DC\uB798\uADF8"
+    useCustom: 1
+  - id: MiniGame_0304
+    title: "\uAC04\uC2DD \uBD84\uB958\uD558\uAE30"
+    guideText: "\uAC04\uC2DD\uC744 \uBD84\uB958\uD574!"
+    keyText: A W D
+    useCustom: 1
+  - id: MiniGame_0401
+    title: "\uC904\uB2E4\uB9AC\uAE30"
+    guideText: "\uBE60\uB974\uAC8C \uC5F0\uD0C0\uD574!"
+    keyText: Space
+    useCustom: 1
+  - id: MiniGame_0303
+    title: "\uCCAD\uAE30\uBC31\uAE30"
+    guideText: "\uC9C0\uC2DC\uC5D0 \uB9DE\uCDB0 \uD589\uB3D9\uD574!"
+    keyText: A / D
+    useCustom: 1
+  - id: MiniGame_0402
+    title: "\uC218\uC601 \uACBD\uC8FC"
+    guideText: "\uBC88\uAC08\uC544 \uB20C\uB7EC \uD5E4\uC5C4\uCCD0!"
+    keyText: A / D
+    useCustom: 1
+  - id: MiniGame0502
+    title: "\uAC04\uC2DD \uBA39\uAE30"
+    guideText: "\uAC04\uC2DD\uC744 \uBA39\uC5B4!"
+    keyText: A / D
+    useCustom: 1
+  - id: MiniGame0204
+    title: "\uB0C4\uC0C8 \uB9E1\uAE30"
+    guideText: "\uB0C4\uC0C8\uB97C \uCF54\uB85C \uC62E\uACA8!"
+    keyText: "\uB4DC\uB798\uADF8"
+    useCustom: 1
+  - id: MiniGame_0405
+    title: "\uAC15\uC544\uC9C0 \uB180\uC774\uD130"
+    guideText: "\uBCF4\uC774\uB294 \uD0A4\uB97C \uB20C\uB7EC!"
+    keyText: WASD
+    useCustom: 1
+  - id: MiniGame0202
+    title: "\uC5BC\uB8E9 \uB2E6\uAE30"
+    guideText: "\uC5BC\uB8E9\uC744 \uB2E6\uC544!"
+    keyText: "\uB4DC\uB798\uADF8"
+    useCustom: 1
+  - id: MiniGame0504
+    title: "\uCE74\uD3AB \uCCAD\uC18C"
+    guideText: "\uCE74\uD3AB\uC744 \uCCAD\uC18C\uD574!"
+    keyText: WASD
+    useCustom: 1
+  - id: MiniGame0702
+    title: "\uD37C\uC990 \uB9DE\uCD94\uAE30"
+    guideText: "\uD37C\uC990\uC744 \uB9DE\uCDB0!"
+    keyText: "\uB4DC\uB798\uADF8"
+    useCustom: 1
+  - id: MiniGame0701
+    title: "\uBB3C \uB530\uB974\uAE30"
+    guideText: "5\uCD08\uC5D0 \uB9DE\uCDB0 \uBA48\uCDB0!"
+    keyText: "\uD074\uB9AD"
+    useCustom: 1
+  - id: MiniGame0505
+    title: "\uADE0\uD615 \uC7A1\uAE30"
+    guideText: "\uADE0\uD615\uC744 \uC7A1\uC544!"
+    keyText: A / D
+    useCustom: 1
+  - id: MiniGame0806
+    title: "\uB9C8\uC6B0\uC2A4 \uBBF8\uB85C"
+    guideText: "\uBBF8\uB85C\uB97C \uD1B5\uACFC\uD574!"
+    keyText: "\uB9C8\uC6B0\uC2A4"
+    useCustom: 1
+  - id: MiniGame_0305
+    title: "\uC0AC\uCE59\uC5F0\uC0B0"
+    guideText: "\uC815\uB2F5\uC744 \uC785\uB825\uD574!"
+    keyText: 0~9
+    useCustom: 1
+  - id: MiniGame0503
+    title: "\uB450\uB1CC \uD480\uAC00\uB3D9"
+    guideText: "\uC815\uB2F5 \uBB38\uC73C\uB85C \uAC00!"
+    keyText: A / D
+    useCustom: 1
+  - id: MiniGame_0306
+    title: "\uC220 \uB530\uB974\uAE30"
+    guideText: "\uC8FC\uBB38 \uC21C\uC11C\uB300\uB85C \uB20C\uB7EC!"
+    keyText: QWE ASD
+    useCustom: 1
+  - id: MiniGame_0301
+    title: "\uC561\uC158 \uD328\uB9C1"
+    guideText: "\uAD6C\uAC04\uC5D0 \uB9DE\uCDB0 \uB20C\uB7EC!"
+    keyText: QWE ASD
+    useCustom: 1
+  - id: MiniGame_0404
+    title: "\uB79C\uB364 \uC904\uB2E4\uB9AC\uAE30"
+    guideText: "\uD45C\uC2DC\uB41C \uD0A4\uB97C \uC5F0\uD0C0\uD574!"
+    keyText: WASD
+    useCustom: 1
+  - id: MiniGame0506
+    title: "\uC220\uB798\uC7A1\uAE30"
+    guideText: "\uAC15\uC544\uC9C0\uB97C \uC7A1\uC544!"
+    keyText: WASD
+    useCustom: 1
+  - id: MiniGame_0308
+    title: "\uC544\uCF00\uC774\uB4DC \uC288\uD305"
+    guideText: "\uD53C\uD558\uBA74\uC11C \uC3F4!"
+    keyText: A D / Space
+    useCustom: 1
 --- !u!1 &1545819847
 GameObject:
   m_ObjectHideFlags: 0
@@ -1422,6 +1615,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1904227643}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1897990357 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3037159616058717254, guid: 26b6a407d99f472428e7a7be8679f29c, type: 3}
+  m_PrefabInstance: {fileID: 1539136060}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1904227642
 GameObject:
   m_ObjectHideFlags: 0
