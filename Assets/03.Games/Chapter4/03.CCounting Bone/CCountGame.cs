@@ -23,6 +23,12 @@ public class CCountGame : CMiniGame
     [Header("Bone count")]
     [SerializeField] private GameObject _bones;
     [SerializeField] private int _boneCount;
+
+    [Header("Sound Effects")]
+    [SerializeField] private AudioClip _bonesAppearSound;
+    [SerializeField] private AudioClip _countTapSound;
+    [SerializeField] private AudioClip _correctRoundSound;
+    [SerializeField] private AudioClip _incorrectRoundSound;
     #endregion
 
     #region 내부변수
@@ -94,6 +100,7 @@ public class CCountGame : CMiniGame
                 return;
             }
 
+            AudioManager.Instance?.PlaySe(isSuccess ? _correctRoundSound : _incorrectRoundSound);
             if(isSuccess == true)
             {
                 _victoryCount++;
@@ -120,6 +127,7 @@ public class CCountGame : CMiniGame
         _pressCount = 0;
         _boneCount = Random.Range(3, 9);
         ShowBones(_boneCount);
+        AudioManager.Instance?.PlaySe(_bonesAppearSound);
 
         float remaining = _roundTime;
         _roundEndTime = Time.time + remaining;
@@ -159,6 +167,7 @@ public class CCountGame : CMiniGame
         if (_condition == EGameCondition.Playing && Time.time < _roundEndTime)
         {
             _pressCount++;
+            AudioManager.Instance?.PlaySe(_countTapSound);
         }
     }
 

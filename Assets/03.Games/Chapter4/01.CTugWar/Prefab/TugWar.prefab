@@ -840,6 +840,7 @@ MonoBehaviour:
   _leadLabel: {fileID: 3736167072325903940}
   _pushTimer: 0.3
   _pushInterval: 0.2
+  _ropePullSound: {fileID: 8300000, guid: 96409d10f5801f04dac0b05c7c11408f, type: 3}
 --- !u!1 &8464494499922985651
 GameObject:
   m_ObjectHideFlags: 0

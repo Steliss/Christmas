@@ -12,6 +12,10 @@ public class CTugWar : CMiniGame
     [SerializeField, Min(0f)] private float _pullStep = 0.12f;
     [SerializeField, Min(0f)] private float _maxPullDistance = 0.9f;
 
+    [Header("Sound Effects")]
+    [SerializeField] private AudioClip _ropePullSound;
+    [SerializeField] private AudioClip _playerPullSound;
+
     private Vector3 _pullOrigin;
 
     [Header("Game Info")]
@@ -101,6 +105,7 @@ public class CTugWar : CMiniGame
         }
 
         _playerPushCount++;
+        AudioManager.Instance?.PlaySe(_ropePullSound);
         if (_MinAnimator != null)
         {
             _MinAnimator.Play("Base Layer.Pull", 0, 0f);
@@ -143,7 +148,12 @@ public class CTugWar : CMiniGame
         if (_pullGroup != null)
         {
             float distance = Mathf.Clamp(difference * _pullStep, -_maxPullDistance, _maxPullDistance);
+            bool reachedTravelLimit = _maxPullDistance > 0f &&
+                Mathf.Abs(distance) >= _maxPullDistance &&
+                Mathf.Abs(_pullGroup.localPosition.x - _pullOrigin.x) < _maxPullDistance - 0.001f;
             _pullGroup.localPosition = _pullOrigin + Vector3.left * distance;
+            if (reachedTravelLimit)
+                AudioManager.Instance?.PlaySe(_playerPullSound);
         }
 
         TugLeadGauge.SetDifference(difference, _playerLeadFill, _computerLeadFill, _leadLabel);
