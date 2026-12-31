@@ -1118,6 +1118,7 @@ MonoBehaviour:
   _playerLeadFill: {fileID: 6578015795935770213}
   _computerLeadFill: {fileID: 6042060234198421914}
   _leadLabel: {fileID: 8357572469321203291}
+  _ropePullSound: {fileID: 8300000, guid: c478bb02480f7b24e833270cf942e66f, type: 3}
 --- !u!1 &8260878594012510324
 GameObject:
   m_ObjectHideFlags: 0

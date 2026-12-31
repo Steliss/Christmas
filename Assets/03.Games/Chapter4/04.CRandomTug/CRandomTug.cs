@@ -24,6 +24,10 @@ public class CRandomTug : CMiniGame
     [SerializeField] private RectTransform _computerLeadFill;
     [SerializeField] private TMP_Text _leadLabel;
 
+    [Header("Sound Effects")]
+    [SerializeField] private AudioClip _keyPromptSound;
+    [SerializeField] private AudioClip _ropePullSound;
+
     private CGameFlowManager _flowManager;
     private CInputCommandHub _commandHub;
     private IInputCommand _wPress;
@@ -209,6 +213,7 @@ public class CRandomTug : CMiniGame
         if(_condition == EGameCondition.Playing && key == _targetKey)
         {
             _playerPullCount++;
+            AudioManager.Instance?.PlaySe(_ropePullSound);
             UpdatePullFeedback();
         }
 
@@ -238,6 +243,7 @@ public class CRandomTug : CMiniGame
     {
         _targetKey = PickRandomKey();
         _KeyText.text = _targetKey.ToString();
+        AudioManager.Instance?.PlaySe(_keyPromptSound);
         _keyChangeTime = Time.time + Random.Range(1f, 2f);
     }
 

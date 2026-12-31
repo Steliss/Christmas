@@ -482,6 +482,10 @@ MonoBehaviour:
   _pressKeyShowTime: 1.5
   _keyText: {fileID: 7709524923358791851}
   _gaugeFill: {fileID: 3194807723499731056}
+  _pawstepsLoop: {fileID: 8300000, guid: 9016d201bed25fd4e8f253d04998a726, type: 3}
+  _kongBark: {fileID: 8300000, guid: 2795b3c8409ed0c40a08da19fb623333, type: 3}
+  _rangBark: {fileID: 8300000, guid: e4e2a98055820264c9d1dbe4816012a6, type: 3}
+  _wrongKeySound: {fileID: 8300000, guid: c3d120ef3163628498a150e9866244c3, type: 3}
 --- !u!114 &8692764670929610399
 MonoBehaviour:
   m_ObjectHideFlags: 0

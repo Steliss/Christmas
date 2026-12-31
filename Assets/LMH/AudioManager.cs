@@ -9,6 +9,8 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource bgmSource;
     [SerializeField] private AudioSource seSource;
 
+    public float SeVolume => seSource != null ? seSource.volume : 1f;
+
     private bool bgmPaused;
 
     private void Awake()
@@ -71,7 +73,7 @@ public class AudioManager : MonoBehaviour
 
     public void PlaySe(AudioClip clip)
     {
-        if (clip != null)
+        if (clip != null && seSource != null)
             seSource.PlayOneShot(clip);
     }
 

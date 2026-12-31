@@ -1072,6 +1072,8 @@ MonoBehaviour:
   _pressCount: 0
   _bones: {fileID: 6212144159831562319}
   _boneCount: 0
+  _bonesAppearSound: {fileID: 8300000, guid: ebf1af07e075d3d4caa62e410cf23fc7, type: 3}
+  _countTapSound: {fileID: 8300000, guid: d48205449f13eb442b9079dc35622211, type: 3}
 --- !u!1 &8019975750919097758
 GameObject:
   m_ObjectHideFlags: 0

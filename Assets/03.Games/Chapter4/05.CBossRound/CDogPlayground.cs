@@ -15,6 +15,19 @@ public class CDogPlayground : CMiniGame
     [SerializeField] private TMP_Text _keyText;
     [SerializeField] private Image _gaugeFill;
 
+    [Header("Sound Effects")]
+    [SerializeField] private AudioClip _pawstepsLoop;
+    [SerializeField, Range(0f, 1f)] private float _pawstepsVolume = 0.35f;
+    [SerializeField] private AudioClip _kongBark;
+    [SerializeField] private AudioClip _rangBark;
+    [SerializeField, Min(0.2f)] private float _barkInterval = 2.4f;
+    [SerializeField] private AudioClip _keyPromptSound;
+    [SerializeField] private AudioClip _wrongKeySound;
+
+    private AudioSource _pawstepsSource;
+    private float _timeUntilBark;
+    private bool _kongBarksNext;
+
     private CInputCommandHub _commandHub;
     private CGameFlowManager _flowManager;
 
@@ -61,6 +74,7 @@ public class CDogPlayground : CMiniGame
 
     private void OnDisable()
     {
+        StopPawsteps();
         if (_commandHub != null)
         {
             _commandHub.UnregisterDown(EKeyAction.W, _wPress);
@@ -91,6 +105,7 @@ public class CDogPlayground : CMiniGame
     void Update()
     {
         PlayingGame();
+        UpdatePlaygroundAudio();
     }
 
 
@@ -111,6 +126,8 @@ public class CDogPlayground : CMiniGame
 
         _currentValue = 0f;
         _prevKeyIndex = -1;
+        _timeUntilBark = Mathf.Min(1.2f, _barkInterval);
+        _kongBarksNext = true;
 
         UpdateGauge();
         ShowKey();
@@ -121,6 +138,7 @@ public class CDogPlayground : CMiniGame
     {
         _targetKey = PickRandomKey();
         _keyText.text = _targetKey.ToString();
+        AudioManager.Instance?.PlaySe(_keyPromptSound);
         _keyChangeTime = 0f;
 
     }
@@ -173,6 +191,7 @@ public class CDogPlayground : CMiniGame
         else
         {
             _currentValue *= 0.9f;
+            AudioManager.Instance?.PlaySe(_wrongKeySound);
         }
 
         UpdateGauge();
@@ -218,6 +237,57 @@ public class CDogPlayground : CMiniGame
     }
 
 
+    private void UpdatePlaygroundAudio()
+    {
+        if (_condition != EGameCondition.Playing)
+            return;
+
+        if (Time.timeScale <= 0f || AudioListener.pause)
+        {
+            if (_pawstepsSource != null && _pawstepsSource.isPlaying)
+                _pawstepsSource.Pause();
+            return;
+        }
+
+        var audioManager = AudioManager.Instance;
+        if (_pawstepsLoop != null)
+        {
+            if (_pawstepsSource == null)
+            {
+                _pawstepsSource = gameObject.AddComponent<AudioSource>();
+                _pawstepsSource.playOnAwake = false;
+                _pawstepsSource.loop = true;
+                _pawstepsSource.spatialBlend = 0f;
+                _pawstepsSource.clip = _pawstepsLoop;
+            }
+
+            _pawstepsSource.volume = _pawstepsVolume * (audioManager?.SeVolume ?? 1f);
+            if (!_pawstepsSource.isPlaying)
+            {
+                _pawstepsSource.UnPause();
+                if (!_pawstepsSource.isPlaying)
+                    _pawstepsSource.Play();
+            }
+        }
+
+        _timeUntilBark -= Time.deltaTime;
+        if (_timeUntilBark > 0f)
+            return;
+
+        AudioClip bark = _kongBarksNext ? _kongBark : _rangBark;
+        if (bark == null)
+            bark = _kongBarksNext ? _rangBark : _kongBark;
+        audioManager?.PlaySe(bark);
+        _kongBarksNext = !_kongBarksNext;
+        _timeUntilBark = _barkInterval;
+    }
+
+    private void StopPawsteps()
+    {
+        if (_pawstepsSource != null)
+            _pawstepsSource.Stop();
+    }
+
     public override void WinGame()
     {
         FinishGame(true);
@@ -237,6 +307,7 @@ public class CDogPlayground : CMiniGame
         }
 
         _condition = isWin ? EGameCondition.Win : EGameCondition.Loss;
+        StopPawsteps();
         NotifyGameEnd(isWin);
     }
 
