@@ -18,9 +18,6 @@ public class CTugWar : CMiniGame
 
     private Vector3 _pullOrigin;
 
-    [Header("Game Info")]
-    [SerializeField] private float _playTime = 10f;
-
     [Header("Lead Gauge")]
     [SerializeField] private RectTransform _playerLeadFill;
     [SerializeField] private RectTransform _computerLeadFill;
@@ -76,7 +73,7 @@ public class CTugWar : CMiniGame
 
     private void Update()
     {
-        if (!CPauseMenu.IsPaused && _condition == EGameCondition.Playing)
+        if (Time.timeScale > 0f && _condition == EGameCondition.Playing)
         {
             PlayingGame();
         }

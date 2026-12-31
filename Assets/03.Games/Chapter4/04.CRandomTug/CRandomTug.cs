@@ -115,7 +115,7 @@ public class CRandomTug : CMiniGame
 
     public override void PlayingGame()
     {
-        if (CPauseMenu.IsPaused || _condition != EGameCondition.Playing)
+        if (Time.timeScale <= 0f || _condition != EGameCondition.Playing)
         {
             return;
         }

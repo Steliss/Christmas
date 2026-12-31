@@ -106,7 +106,7 @@ public class CSwimming : CMiniGame
 
     public override void PlayingGame()
     {
-        if (_condition != EGameCondition.Playing)
+        if (Time.timeScale <= 0f || _condition != EGameCondition.Playing)
         {
             return;
         }
