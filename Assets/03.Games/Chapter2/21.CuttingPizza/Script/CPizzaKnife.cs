@@ -17,7 +17,7 @@ public class CPizzaKnife : MonoBehaviour
 
     private void Update()
     {
-        if (CPauseMenu.IsPaused)
+        if (MiniGamePause.IsPaused)
             return;
 
         if (_cam == null || Mouse.current == null)

@@ -14,11 +14,17 @@ public sealed class MiniGamePause : MonoBehaviour
 
     CKeyboardManager keys;
     CMouseManager mouse;
-    bool playing, paused, restoreKeys, restoreMouse;
+    static MiniGamePause activePause;
+    public static bool IsPaused => activePause != null;
+
+    bool playing, restoreKeys, restoreMouse, previousAudioPause;
     float speed;
     EventTrigger trigger;
     EventTrigger.Entry press;
     bool wired;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetPause() => activePause = null;
 
     void OnEnable()
     {
@@ -82,24 +88,30 @@ public sealed class MiniGamePause : MonoBehaviour
     void Update()
     {
         if (!playing) return;
-        if (paused && !pausePanel.activeInHierarchy) { Resume(); return; }
-        pauseButton.interactable = !paused && Time.timeScale > 0f;
+        if (activePause == this && !pausePanel.activeInHierarchy) { Resume(); return; }
+        pauseButton.interactable = !IsPaused && Time.timeScale > 0f;
         if (Keyboard.current?.escapeKey.wasPressedThisFrame != true) return;
-        if (paused) Resume();
+        if (activePause == this) Resume();
         else Open();
     }
 
     void Open()
     {
-        if (!playing || paused || Time.timeScale <= 0f) return;
+        if (!playing || IsPaused || Time.timeScale <= 0f) return;
         speed = Time.timeScale;
-        paused = true;
+        activePause = this;
+        previousAudioPause = AudioListener.pause;
         restoreKeys = keys && keys.enabled;
         restoreMouse = mouse && mouse.enabled;
         Time.timeScale = 0f;
-        if (restoreMouse) mouse.enabled = false;
+        AudioListener.pause = true;
+        if (restoreMouse)
+        {
+            mouse.CancelCurrentInteraction();
+            if (activePause != this) return;
+            mouse.enabled = false;
+        }
         if (restoreKeys) keys.enabled = false;
-        if (!paused) return;
         pauseButton.interactable = false;
         pausePanel.SetActive(true);
         EventSystem.current?.SetSelectedGameObject(null);
@@ -107,9 +119,10 @@ public sealed class MiniGamePause : MonoBehaviour
 
     void Resume()
     {
-        if (!paused) return;
-        paused = false;
+        if (activePause != this) return;
+        activePause = null;
         Time.timeScale = speed;
+        AudioListener.pause = previousAudioPause;
         if (pausePanel) pausePanel.SetActive(false);
         if (restoreMouse && mouse) mouse.enabled = true;
         if (restoreKeys && keys) keys.enabled = true;

@@ -242,7 +242,7 @@ public class CParryController : CMiniGame
 
     private void LateUpdate()
     {
-        if (CPauseMenu.IsPaused || _condition != EGameCondition.Playing)
+        if (MiniGamePause.IsPaused || _condition != EGameCondition.Playing)
         {
             return;
         }
