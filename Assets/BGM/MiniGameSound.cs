@@ -173,7 +173,7 @@ public sealed class MiniGameSound : MonoBehaviour
 
         public bool Matches(Key key)
         {
-            if (key == Key.None || key == Key.Escape || key == Key.IMESelected) return false;
+            if (key == Key.None || key == Key.Escape) return false;
             bool wasd = key == Key.W || key == Key.A || key == Key.S || key == Key.D;
             bool arrow = key == Key.LeftArrow || key == Key.RightArrow ||
                          key == Key.UpArrow || key == Key.DownArrow;
