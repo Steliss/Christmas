@@ -81,6 +81,15 @@ public class CMouseManager : MonoBehaviour
         return _mainCam.ScreenToWorldPoint(position);
     }
 
+    public void CancelCurrentInteraction()
+    {
+        IMouseDrag drag = _isDragging ? _dragTarget : null;
+        MouseReset();
+
+        if (IsTargetActive(drag))
+            drag.OnDragCancel();
+    }
+
     // 마우스 조작 상태 초기화 
     private void MouseReset()
     {

@@ -47,6 +47,8 @@ public class CGameFlowManager : MonoBehaviour
     private bool _isPlaying;
     private bool _isGameOver;
 
+    public bool IsRoundPlaying => _isPlaying;
+
     private readonly CancellationTokenSource _resultCts = new CancellationTokenSource();
     #endregion
 
@@ -91,7 +93,7 @@ public class CGameFlowManager : MonoBehaviour
 
     void Update()
     {
-        if (_isPlaying == false || _currentData == null || _currentGame == null) return;
+        if (CPauseMenu.IsPaused || !_isPlaying || _currentData == null || _currentGame == null) return;
         if (_currentGame is CCountGame) return;
 
         if(_currentGame.GameTime > 0f)
