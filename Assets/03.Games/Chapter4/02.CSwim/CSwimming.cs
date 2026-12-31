@@ -12,6 +12,10 @@ public class CSwimming : CMiniGame
     [SerializeField, Min(0.01f)] private float _playerStep = 0.45f;
     [SerializeField, Min(0.01f)] private float _computerSpeed = 1.5f;
 
+    [Header("Sound Effects")]
+    [SerializeField] private AudioClip _strokeSplashSound;
+    [SerializeField] private AudioClip _finishSplashSound;
+
     private CInputCommandHub _commandHub;
     private IInputCommand _pressA;
     private IInputCommand _pressD;
@@ -107,8 +111,11 @@ public class CSwimming : CMiniGame
             return;
         }
 
+        Vector3 previousPlayerPosition = _player.position;
         _player.position = Vector3.MoveTowards(
             _player.position, _playerGoal.position, _queuedStrokes * _playerStep);
+        if (_player.position != previousPlayerPosition && _player.position != _playerGoal.position)
+            AudioManager.Instance?.PlaySe(_strokeSplashSound);
         _queuedStrokes = 0;
 
         _computer.position = Vector3.MoveTowards(
@@ -117,10 +124,12 @@ public class CSwimming : CMiniGame
         // Resolve both swimmers after moving them this frame so a tie favors the player.
         if (_player.position == _playerGoal.position)
         {
+            AudioManager.Instance?.PlaySe(_finishSplashSound);
             WinGame();
         }
         else if (_computer.position == _computerGoal.position)
         {
+            AudioManager.Instance?.PlaySe(_finishSplashSound);
             LossGame();
         }
     }
