@@ -46,15 +46,17 @@ public class CStickBarRotation : MonoBehaviour
 
     private void SetTargetAngle()
     {
+        float angle = Random.Range(10f, 20f);
+        float direction = Random.value < 0.51f ? -1f : 1f;
+
         _startAngle = _currentAngle;
 
-        _targetAngle = Random.Range(-_maxAngle, _maxAngle);
+        _targetAngle = Mathf.Clamp(_currentAngle + angle * direction, -_maxAngle, _maxAngle);
 
         _elapsedTime = 0f;
 
         _nextRotationTime = Time.fixedTime + Random.Range(2f, 4f);
     }
-
 
     private void RotateBar()
     {
